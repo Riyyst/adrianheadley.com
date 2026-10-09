@@ -1,0 +1,28 @@
+primary_colour: '#2563EB'
+secondary_colour: '#22C1C3'
+background_colour: '#F5F5F7'
+surface_colour: '#FFFFFF'
+text_colour: '#111827'
+muted_text_colour: '#4B5563'
+border_colour: '#E5E7EB'
+footer_text: © 2025–2026 Adrian Headley
+linkedin: https://www.linkedin.com/in/adrianheadley/
+facebook: https://www.facebook.com/AdrianHeadley04/
+x: https://x.com/adrianheadleyhq
+support_url: https://buymeacoffee.com/adrianheadley
+support_label: Support/Donate
+privacy_label: Privacy
+security_label: Security
+terms_label: Terms
+brand_name: Adrian Headley
+brand_subtitle: Portfolio
+brand_logo: ../Assets/ah-icon.png
+brand_logo_alt: Adrian Headley logo
+nav:
+  home: Home
+  career: Career
+  business: Business
+  projects: Projects
+  articles: Articles
+  contact: Contact
+cv_pdf: ../Assets/Documents/CV-Website-Version.pdf

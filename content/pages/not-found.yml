@@ -1,0 +1,11 @@
+page_title: 404 – Page not found | Adrian Headley
+eyebrow: Error 404
+heading: Page not found.
+text: The page you were looking for may have moved, changed address, or no longer exists. You can search the site below or
+  return to the homepage.
+image: ../Assets/Media/Images/404.gif
+image_alt: 404 – Page not found
+search_label: Search this website
+search_placeholder: Try an article, project, role or certificate...
+button_label: Back to home
+button_url: index.html

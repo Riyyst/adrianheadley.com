@@ -1,0 +1,28 @@
+page_title: Contact | Adrian Headley
+meta_description: Contact Adrian Headley about professional opportunities, projects, his work or other enquiries using the
+  website contact form.
+eyebrow: Get in touch
+heading: Send me a message.
+intro: If you want to talk about my work, a project, a professional opportunity, or simply get in touch, use the form below.
+  I’ll get back to you as soon as I can.
+form_heading: Contact form
+form_intro: Fill in the details below and your message will come straight through to me.
+form_hint: I’ll only use your details to respond to this enquiry.
+card_eyebrow: Digital business card
+card_title: My card, made interactive.
+card_text: Drag the card to look around it, or use Front and Back to flip it over. The full digital version also has direct
+  links to email me and visit my website.
+card_front_image: ../Assets/card-personal-front-real-hq.png
+card_front_alt: Front of Adrian Headley business card
+card_back_image: ../Assets/card-personal-back-real-hq.png
+card_back_alt: Back of Adrian Headley business card
+card_button_label: View digital card
+card_button_url: card-personal.html
+form_button_label: Send message
+form_label_name: Name
+form_label_email: Email
+form_label_topic: What’s this about?
+form_label_subject: Subject
+form_label_message: Message
+toggle_front_label: Front
+toggle_back_label: Back

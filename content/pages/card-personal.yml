@@ -1,0 +1,16 @@
+page_title: Digital Business Card | Adrian Headley
+heading: Digital business card
+intro: This is my actual card, made interactive so you can turn it around and inspect it properly.
+front_image: ../Assets/card-personal-front-real-hq.png
+back_image: ../Assets/card-personal-back-real-hq.png
+front_alt: Front of Adrian Headley business card
+back_alt: Back of Adrian Headley business card
+email_url: mailto:contact@adrianheadley.com
+website_url: https://www.adrianheadley.com/
+email_label: Email me
+website_label: Visit website
+switch_text: Looking for my business card?
+switch_link_label: View AH Consultancy
+switch_link_url: card-consultancy.html
+toggle_front_label: Front
+toggle_back_label: Back

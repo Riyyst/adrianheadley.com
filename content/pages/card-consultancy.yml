@@ -1,0 +1,16 @@
+page_title: AH Consultancy Digital Business Card | Adrian Headley
+heading: AH Consultancy digital card
+intro: This is my actual card, made interactive so you can flip it over and look at both sides properly.
+front_image: ../Assets/card-consultancy-front-real-hq.png
+back_image: ../Assets/card-consultancy-back-real-hq.png
+front_alt: Front of AH Consultancy business card
+back_alt: Back of AH Consultancy business card
+email_url: mailto:adrian.headley@ahconsultancy.uk
+website_url: https://www.ahconsultancy.uk/
+email_label: Email me
+website_label: Visit website
+switch_text: Looking for my personal card?
+switch_link_label: View Adrian Headley
+switch_link_url: card-personal.html
+toggle_front_label: Front
+toggle_back_label: Back

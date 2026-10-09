@@ -1,4 +1,4 @@
-const careerTimeline=[
+const fallbackCareerTimeline=[
   {role:"Medical Staffing & Recruitment Officer",period:"2026 – Present",description:"Responsible for coordinating recruitment and onboarding processes, maintaining accurate workforce records, legal and payroll documentation, supporting rota scheduling, and ensuring compliance with NHS policies, employment law, immigration law, and confidentiality standards.",tags:["Recruitment","Onboarding","NHS Compliance","Employment Law","Immigration Law"]},
   {role:"IT Lead",period:"2026 – Present",description:"Responsibility for remote digital operations, system changes, data services, and compliance. Focused on delivering secure, efficient processes that support high-quality patient care, and leading out-of-hours execution of requests, governance, and continuous improvement.",tags:["Digital Operations","Change Management","Security & Compliance","Data Services","Process Improvement"]},
   {role:"IT Officer",period:"2025 – 2026",description:"Broader responsibility for software, networking, and security infrastructure. Focused on delivering dependable, secure systems that support efficient, high-quality patient care, and leading response to incidents and upgrades.",tags:["IT Leadership","Infrastructure Management","Cyber Security","Incident Response","Service Improvement"]},
@@ -7,13 +7,13 @@ const careerTimeline=[
   {role:"Bachelor of Laws (LLB)",period:"2023 – Present",description:"Studying for an Honours LLB alongside professional work, building a deeper understanding of legal frameworks, governance, and how the law interacts with organisations and technology.",tags:["Legal Research","Governance","Regulatory Awareness","Critical Analysis","Professional Development"]}
 ];
 
-const projects=[
+const fallbackProjects=[
   {id:"portfolio",title:"Portfolio website",type:"Personal",tech:["HTML","CSS","JavaScript"],summary:"This site – a static portfolio bringing together professional experience, projects, and writing.",details:"A lightweight, fully static portfolio designed to be accessible and easy to maintain. Built without frameworks so it can be hosted anywhere, with a focus on clean layout, motion, and strong accessibility options.",images:["https://via.placeholder.com/900x520?text=Portfolio+Home","https://via.placeholder.com/900x520?text=Projects+Page"],link:""},
   {id:"discord-bot",title:"Discord bot experiments",type:"Code / Hobby",tech:["Python","discord.py"],summary:"Custom moderation and fun commands, including music playback, reaction-based roles, and interactive features.",details:"An ongoing sandbox for experimenting with asynchronous Python, APIs, and user interaction design. Includes moderation tools, music features, and playful commands to keep servers organised but fun.",images:["https://via.placeholder.com/900x520?text=Discord+Bot+Commands","https://via.placeholder.com/900x520?text=Music+System+Flow"],link:""},
   {id:"ops-dashboard",title:"Operations dashboard (concept)",type:"Concept",tech:["Python","APIs"],summary:"An internal concept for tracking IT incidents, bottlenecks, and resolutions to support decision making.",details:"Prototype designs for a simple operations dashboard: aggregating tickets, service health, and response times into one place so leaders can see patterns and prioritise improvements.",images:["https://via.placeholder.com/900x520?text=Dashboard+Concept","https://via.placeholder.com/900x520?text=Incident+Timeline"],link:""}
 ];
 
-const articleCategories={
+const fallbackArticleCategories={
   law:[],
   political:[
     {
@@ -32,6 +32,12 @@ const articleCategories={
     {title:"Tooling experiments",outlet:"Lab notes",date:"2021",teaser:"Short notes on small tooling tests and scripting experiments."}
   ]
 };
+
+const AH = window.AHContent || {};
+const careerTimeline = (Array.isArray(AH.career) && AH.career.length) ? AH.career.filter(x=>x.visible!==false).sort((a,b)=>(a.position||999)-(b.position||999)) : fallbackCareerTimeline;
+const projects = (Array.isArray(AH.projects) && AH.projects.length) ? AH.projects.filter(x=>x.visible!==false).sort((a,b)=>(a.position||999)-(b.position||999)) : fallbackProjects;
+const articleBooks = (AH.articleBooks && Object.keys(AH.articleBooks).length) ? AH.articleBooks : fallbackArticleBooks;
+const articleCategories = (Array.isArray(AH.articles) && AH.articles.length) ? AH.articles.reduce((acc,a)=>{ const key=String(a.category||"General Articles").toLowerCase().replace(/[^a-z0-9]+/g,"-"); (acc[key] ||= []).push({slug:a.slug,title:a.title,outlet:"Personal writing",date:a.date||"",teaser:a.teaser||a.subtitle||"",body:a.body||""}); return acc; },{}) : fallbackArticleCategories;
 
 function renderTimeline(container,items){
   if(!container)return;
@@ -529,7 +535,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 /* === Book-style Articles reader === */
-const articleBooks = {
+const fallbackArticleBooks = {
   "time-is-money": {
     title: "Time Is Money",
     subtitle: "Every Second Your Site Wastes Costs You Sales",
@@ -798,7 +804,7 @@ function openBookReader(bookId,options={}){
 }
 
 function initArticleBooks(){
-  document.querySelectorAll("[data-book-id]").forEach(book=>{
+  document.querySelectorAll("[data-book-id][data-legacy-reader]").forEach(book=>{
     book.addEventListener("click",event=>{
       event.preventDefault();
       openBookReader(book.dataset.bookId);
@@ -822,7 +828,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 /* Project case studies */
-const projectCaseStudies={
+const fallbackProjectCaseStudies={
   tools:{
     title:"Tools",
     summary:"A collection of browser tools I built to keep everyday jobs quick, simple and private.",
@@ -972,6 +978,8 @@ const projectCaseStudies={
   }
 };
 
+const projectCaseStudies = (AH.projectCaseStudies && Object.keys(AH.projectCaseStudies).length) ? AH.projectCaseStudies : fallbackProjectCaseStudies;
+
 function openProjectCaseStudy(projectId){
   const project=projectCaseStudies[projectId];
   if(!project)return;
@@ -1017,9 +1025,9 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 /* === Site-wide search === */
-const siteSearchCertifications = [{"title": "Business Administrator Diploma", "category": "Diplomas"}, {"title": "Leadership and Followership", "category": "Business"}, {"title": "Effective Communication in the Workplace", "category": "Business"}, {"title": "Working in Teams", "category": "Business"}, {"title": "Developing Career Resilience", "category": "Business"}, {"title": "Diversity and Inclusion in the Workplace", "category": "Business"}, {"title": "Succeed in the Workplace", "category": "Education & Development"}, {"title": "Becoming an Ethical Researcher", "category": "Education & Development"}, {"title": "Cyber Fundamentals", "category": "IT Career Paths"}, {"title": "Technical Fundamentals", "category": "IT Career Paths"}, {"title": "Security Hygiene", "category": "IT Career Paths"}, {"title": "Management, Risk, and Compliance", "category": "IT Career Paths"}, {"title": "Windows Concepts", "category": "IT Fundamentals"}, {"title": "Windows Basics", "category": "IT Fundamentals"}, {"title": "Networking", "category": "IT Fundamentals"}, {"title": "Introduction to Networking", "category": "IT Fundamentals"}, {"title": "Linux Command Line", "category": "IT Fundamentals"}, {"title": "Introduction to Cryptography", "category": "IT Fundamentals"}, {"title": "Modern Encryption", "category": "IT Fundamentals"}, {"title": "Historic Encryption", "category": "IT Fundamentals"}, {"title": "Encoding", "category": "IT Fundamentals"}, {"title": "Ethics & Laws", "category": "IT Fundamentals"}, {"title": "Cyber 101", "category": "IT Fundamentals"}, {"title": "Social Engineering", "category": "IT Fundamentals"}, {"title": "Data Handling", "category": "IT Fundamentals"}, {"title": "Browsing Securely", "category": "IT Fundamentals"}, {"title": "Cyber Safety", "category": "IT Fundamentals"}, {"title": "Physical Security", "category": "IT Fundamentals"}, {"title": "Digital Footprint", "category": "IT Fundamentals"}, {"title": "Staying Safe Online", "category": "IT Fundamentals"}, {"title": "Introduction to Penetration Testing", "category": "Offensive Cyber"}, {"title": "Introduction to Penetration Test Programs", "category": "Offensive Cyber"}, {"title": "Introducing the Cyber Kill Chain", "category": "Offensive Cyber"}, {"title": "Active Directory Basics", "category": "Offensive Cyber"}, {"title": "Vulnerability Management", "category": "Defensive Cyber"}, {"title": "Threat Hunting - Theory", "category": "Defensive Cyber"}, {"title": "Introduction to Digital Forensics", "category": "Defensive Cyber"}, {"title": "Security Reporting and Responsiveness", "category": "Defensive Cyber"}, {"title": "Device Security", "category": "Defensive Cyber"}, {"title": "Range Exercise Prep: Artica Defensive – Investigation Fundamentals", "category": "Defensive Cyber"}, {"title": "Security Headers", "category": "Application Security"}, {"title": "Git Security", "category": "Application Security"}, {"title": "Authentication", "category": "Application Security"}, {"title": "Secure Fundamentals", "category": "Application Security"}, {"title": "CISA and NSA Kubernetes Hardening Guidance", "category": "Cloud Security"}, {"title": "Zero Trust in the Cloud", "category": "Cloud Security"}, {"title": "AI Fundamentals", "category": "Artificial Intelligence"}, {"title": "AI Foundations", "category": "Artificial Intelligence"}, {"title": "AI for Business", "category": "Artificial Intelligence"}, {"title": "Business Impact Analysis", "category": "Crisis Management"}, {"title": "Business Continuity 101", "category": "Crisis Management"}, {"title": "Crisis Management 101", "category": "Crisis Management"}, {"title": "NIST – Security and Privacy Controls for Information Systems and Organizations (800-53)", "category": "Management, Risk & Compliance"}, {"title": "NCSC - Cloud Security Guidance", "category": "Management, Risk & Compliance"}, {"title": "MITRE ATT&CK", "category": "Management, Risk & Compliance"}, {"title": "Cyber for Board Members", "category": "Management, Risk & Compliance"}, {"title": "Cyber for Executives", "category": "Management, Risk & Compliance"}, {"title": "Risk", "category": "Management, Risk & Compliance"}, {"title": "Compliance", "category": "Management, Risk & Compliance"}, {"title": "Data Privacy", "category": "Management, Risk & Compliance"}, {"title": "NIST – Guidelines on Security and Privacy in Public Cloud Computing (800-144)", "category": "Management, Risk & Compliance"}, {"title": "Human Factors in Cybersecurity", "category": "Management, Risk & Compliance"}, {"title": "OWASP Top 10", "category": "Management, Risk & Compliance"}, {"title": "ISO 22381 - Security and Resilience for Identification Systems", "category": "Management, Risk & Compliance"}, {"title": "ISO 27001 - Information Security Management Systems", "category": "Management, Risk & Compliance"}, {"title": "ISO 27014 - Governance of Information Security", "category": "Management, Risk & Compliance"}, {"title": "ISO 27018 - Protecting Private Data in Public Clouds", "category": "Management, Risk & Compliance"}, {"title": "ISO 28000 - Security Management Systems for Supply Chains", "category": "Management, Risk & Compliance"}, {"title": "ISO 31000 - Risk Management", "category": "Management, Risk & Compliance"}, {"title": "Range Exercise Prep: Op. Palisade – Investigation Fundamentals", "category": "Challenges & Scenarios"}];
+const fallbackSiteSearchCertifications = [{"title": "Business Administrator Diploma", "category": "Diplomas"}, {"title": "Leadership and Followership", "category": "Business"}, {"title": "Effective Communication in the Workplace", "category": "Business"}, {"title": "Working in Teams", "category": "Business"}, {"title": "Developing Career Resilience", "category": "Business"}, {"title": "Diversity and Inclusion in the Workplace", "category": "Business"}, {"title": "Succeed in the Workplace", "category": "Education & Development"}, {"title": "Becoming an Ethical Researcher", "category": "Education & Development"}, {"title": "Cyber Fundamentals", "category": "IT Career Paths"}, {"title": "Technical Fundamentals", "category": "IT Career Paths"}, {"title": "Security Hygiene", "category": "IT Career Paths"}, {"title": "Management, Risk, and Compliance", "category": "IT Career Paths"}, {"title": "Windows Concepts", "category": "IT Fundamentals"}, {"title": "Windows Basics", "category": "IT Fundamentals"}, {"title": "Networking", "category": "IT Fundamentals"}, {"title": "Introduction to Networking", "category": "IT Fundamentals"}, {"title": "Linux Command Line", "category": "IT Fundamentals"}, {"title": "Introduction to Cryptography", "category": "IT Fundamentals"}, {"title": "Modern Encryption", "category": "IT Fundamentals"}, {"title": "Historic Encryption", "category": "IT Fundamentals"}, {"title": "Encoding", "category": "IT Fundamentals"}, {"title": "Ethics & Laws", "category": "IT Fundamentals"}, {"title": "Cyber 101", "category": "IT Fundamentals"}, {"title": "Social Engineering", "category": "IT Fundamentals"}, {"title": "Data Handling", "category": "IT Fundamentals"}, {"title": "Browsing Securely", "category": "IT Fundamentals"}, {"title": "Cyber Safety", "category": "IT Fundamentals"}, {"title": "Physical Security", "category": "IT Fundamentals"}, {"title": "Digital Footprint", "category": "IT Fundamentals"}, {"title": "Staying Safe Online", "category": "IT Fundamentals"}, {"title": "Introduction to Penetration Testing", "category": "Offensive Cyber"}, {"title": "Introduction to Penetration Test Programs", "category": "Offensive Cyber"}, {"title": "Introducing the Cyber Kill Chain", "category": "Offensive Cyber"}, {"title": "Active Directory Basics", "category": "Offensive Cyber"}, {"title": "Vulnerability Management", "category": "Defensive Cyber"}, {"title": "Threat Hunting - Theory", "category": "Defensive Cyber"}, {"title": "Introduction to Digital Forensics", "category": "Defensive Cyber"}, {"title": "Security Reporting and Responsiveness", "category": "Defensive Cyber"}, {"title": "Device Security", "category": "Defensive Cyber"}, {"title": "Range Exercise Prep: Artica Defensive – Investigation Fundamentals", "category": "Defensive Cyber"}, {"title": "Security Headers", "category": "Application Security"}, {"title": "Git Security", "category": "Application Security"}, {"title": "Authentication", "category": "Application Security"}, {"title": "Secure Fundamentals", "category": "Application Security"}, {"title": "CISA and NSA Kubernetes Hardening Guidance", "category": "Cloud Security"}, {"title": "Zero Trust in the Cloud", "category": "Cloud Security"}, {"title": "AI Fundamentals", "category": "Artificial Intelligence"}, {"title": "AI Foundations", "category": "Artificial Intelligence"}, {"title": "AI for Business", "category": "Artificial Intelligence"}, {"title": "Business Impact Analysis", "category": "Crisis Management"}, {"title": "Business Continuity 101", "category": "Crisis Management"}, {"title": "Crisis Management 101", "category": "Crisis Management"}, {"title": "NIST – Security and Privacy Controls for Information Systems and Organizations (800-53)", "category": "Management, Risk & Compliance"}, {"title": "NCSC - Cloud Security Guidance", "category": "Management, Risk & Compliance"}, {"title": "MITRE ATT&CK", "category": "Management, Risk & Compliance"}, {"title": "Cyber for Board Members", "category": "Management, Risk & Compliance"}, {"title": "Cyber for Executives", "category": "Management, Risk & Compliance"}, {"title": "Risk", "category": "Management, Risk & Compliance"}, {"title": "Compliance", "category": "Management, Risk & Compliance"}, {"title": "Data Privacy", "category": "Management, Risk & Compliance"}, {"title": "NIST – Guidelines on Security and Privacy in Public Cloud Computing (800-144)", "category": "Management, Risk & Compliance"}, {"title": "Human Factors in Cybersecurity", "category": "Management, Risk & Compliance"}, {"title": "OWASP Top 10", "category": "Management, Risk & Compliance"}, {"title": "ISO 22381 - Security and Resilience for Identification Systems", "category": "Management, Risk & Compliance"}, {"title": "ISO 27001 - Information Security Management Systems", "category": "Management, Risk & Compliance"}, {"title": "ISO 27014 - Governance of Information Security", "category": "Management, Risk & Compliance"}, {"title": "ISO 27018 - Protecting Private Data in Public Clouds", "category": "Management, Risk & Compliance"}, {"title": "ISO 28000 - Security Management Systems for Supply Chains", "category": "Management, Risk & Compliance"}, {"title": "ISO 31000 - Risk Management", "category": "Management, Risk & Compliance"}, {"title": "Range Exercise Prep: Op. Palisade – Investigation Fundamentals", "category": "Challenges & Scenarios"}];
 
-const siteSearchBaseIndex = [
+const fallbackSiteSearchBaseIndex = [
   {title:"Home",type:"Page",description:"Homepage, featured projects and latest article.",path:"index.html",keywords:"welcome portfolio Adrian Headley"},
   {title:"Career",type:"Page",description:"Professional roles, experience, qualifications and career development.",path:"Pages/professional.html",keywords:"professional career CV employment NHS IT recruitment law"},
   {title:"Business",type:"Page",description:"AH Consultancy and my business work.",path:"Pages/business.html",keywords:"consultancy operations technology workflows business"},
@@ -1050,6 +1058,8 @@ const siteSearchBaseIndex = [
   {title:"AH Consultancy",type:"Business",description:"My consultancy focused on technology, workflows and operations.",path:"Pages/business.html",keywords:"consulting consultancy IT systems processes operations workflows"}
 ];
 
+const siteSearchCertifications = Array.isArray(AH.badges) ? AH.badges.map(item=>({title:item.title,category:item.category})) : fallbackSiteSearchCertifications;
+const siteSearchBaseIndex = Array.isArray(AH.searchIndex) && AH.searchIndex.length ? AH.searchIndex : fallbackSiteSearchBaseIndex;
 const siteSearchIndex = siteSearchBaseIndex.concat(
   siteSearchCertifications.map(item => ({
     title:item.title,
@@ -1259,3 +1269,35 @@ document.addEventListener("DOMContentLoaded",()=>{
   createSiteSearch();
   initSearchFocus();
 });
+
+
+/* Managed article sharing */
+(function initManagedArticleSharing(){
+  if(window.__ahManagedShareBound) return;
+  window.__ahManagedShareBound=true;
+  document.addEventListener('click', async (event)=>{
+    const button=event.target.closest?.('.article-share-button');
+    if(!button) return;
+    const url=button.dataset.shareUrl || window.location.href;
+    const title=button.dataset.shareTitle || document.title;
+    const label=button.querySelector('span');
+    const original=label ? label.textContent : 'Share';
+    let success=false;
+    try{
+      if(navigator.share){
+        await navigator.share({title,url,text:title});
+        success=true;
+      }else if(navigator.clipboard?.writeText){
+        await navigator.clipboard.writeText(url);
+        success=true;
+      }else{
+        success=copyTextFallback(url);
+      }
+    }catch(e){
+      success=false;
+    }
+    if(label) label.textContent=success ? (navigator.share ? 'Shared' : 'Link copied') : 'Share';
+    window.setTimeout(()=>{if(label && label.isConnected) label.textContent=original;},1800);
+  });
+})();
+

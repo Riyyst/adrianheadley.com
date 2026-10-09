@@ -1,0 +1,74 @@
+slug: churchfinder
+title: ChurchFinder
+type: Project
+summary: "ChurchFinder is a longer-term project I am building to make churches across the UK\n                easier to find\
+  \ and understand, whether you are looking locally or visiting somewhere new."
+points:
+- 'Focus on clear information: location, denomination, and key details.'
+- Built with the idea of mapping and search at its core.
+- Early-stage work in progress, with plenty of room to grow.
+logo: ../Assets/Media/Images/logos/churchfinder-logo.png
+link: https://churchfinder.uk/
+link_label: Visit ChurchFinder.uk
+position: 3
+featured_on_home: true
+visible: true
+case_study: '### Why I started it
+
+
+  Finding a church can be surprisingly awkward. Useful information is often spread across maps, parish websites, social media
+  pages and directories, and some of it can be out of date.
+
+
+  I started ChurchFinder to bring the basics into one place and make it easier to discover churches whether you are local,
+  travelling, or looking somewhere new.
+
+
+  01
+
+  ### What matters most
+
+
+  The project is centred on search and maps, but the useful part is the information behind each result. Denomination, address,
+  service times, accessibility, photos and other practical details should be easy to find before somebody decides to visit.
+
+
+  02
+
+  ### Where I want it to go
+
+
+  #### Better discovery
+
+
+  Search by place and browse churches visually on a map instead of relying on a long directory.
+
+
+  #### Useful profiles
+
+
+  Give each church enough practical information to help somebody decide whether it is worth a visit.
+
+
+  #### Accurate information
+
+
+  Allow churches to take ownership of their page and keep important details up to date.
+
+
+  #### Room to grow
+
+
+  Build the core properly first, then add things such as saved churches, events and other useful features.
+
+
+  03
+
+  ### Still a work in progress
+
+
+  ChurchFinder is the earliest-stage project of the three. I am deliberately building it in stages because the usefulness
+  of the site will depend on good data and a simple experience, rather than adding features for the sake of it.
+
+
+  [Visit ChurchFinder.uk](https://ChurchFinder.uk)'

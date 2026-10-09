@@ -1,0 +1,75 @@
+slug: tools
+title: Tools
+type: Project
+summary: "Tools is a collection of practical browser tools I wanted in one place.\n                The aim is simple: make\
+  \ common jobs quick, keep the interface clean, and\n                process as much as possible on your own device."
+points:
+- Curated links to practical tools and resources.
+- Designed as a simple “launchpad” for day-to-day tasks.
+- Built to evolve over time as new tools are added.
+logo: ../Assets/Media/Images/logos/tools-logo.png
+link: https://tools.adrianheadley.com/
+link_label: Visit Tools
+position: 1
+featured_on_home: true
+visible: true
+case_study: '### Why I built it
+
+
+  I kept finding myself using a different website for every small job. Resize an image, compare some text, generate a QR code,
+  split a PDF, check metadata. None of these things should take much effort.
+
+
+  Tools is my answer to that. I wanted one place I could open, get the job done and move on, without accounts, clutter or
+  unnecessary steps.
+
+
+  01
+
+  ### Privacy was important from the start
+
+
+  Where something can be processed in the browser, that is how I prefer to do it. A simple task should not mean uploading
+  a personal file to another server if it does not need to leave your device.
+
+
+  02
+
+  ### What is there
+
+
+  #### Text and data
+
+
+  Word counting, case conversion, find and replace, text comparison and converters.
+
+
+  #### Files and media
+
+
+  PDF utilities, image tools, metadata tools, compression and conversion.
+
+
+  #### Security
+
+
+  Encryption, hashing, password utilities and other privacy-focused tools.
+
+
+  #### Everyday jobs
+
+
+  QR codes, barcodes, date and time tools, and other things I regularly find useful.
+
+
+  03
+
+  ### How I keep it
+
+
+  The site uses a lightweight HTML, CSS and JavaScript front end. I keep the layout consistent so new tools can be added without
+  making the site harder to use. It is a project I expect to keep expanding whenever I find another genuinely useful tool
+  to add.
+
+
+  [Visit Tools](https://tools.adrianheadley.com/)'

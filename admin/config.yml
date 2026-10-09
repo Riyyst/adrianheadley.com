@@ -1,0 +1,373 @@
+backend:
+  name: turbo-github
+  turbo_site_id: 3496f853-b2fd-47a6-b525-a1f42f27055c
+  branch: main
+
+local_backend: false
+locale: en
+site_url: https://www.adrianheadley.com
+display_url: https://www.adrianheadley.com
+logo:
+  src: /Assets/ah-icon.png
+  show_in_header: false
+show_preview_links: true
+
+media_folder: Assets/Media/Images/Uploads
+public_folder: /Assets/Media/Images/Uploads
+
+collections:
+  - name: articles
+    label: Articles
+    label_singular: Article
+    folder: content/articles
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    sortable_fields: [position, date, title]
+    editor:
+      preview: true
+    fields:
+      - { label: URL slug, name: slug, widget: string, hint: "Used in the article URL. Keep this unchanged after publishing unless you intentionally want to change the URL.", required: true }
+      - { label: Title, name: title, widget: string }
+      - { label: Subtitle, name: subtitle, widget: string, required: false }
+      - { label: Category, name: category, widget: string, default: General Articles, hint: "Articles with the same category are grouped together. Category order is set under Pages > Article categories." }
+      - { label: Cover image, name: cover_image, widget: image, required: false, choose_url: true }
+      - { label: Article image, name: article_image, widget: image, required: false, choose_url: true, hint: "Optional image shown beside the article text on the dedicated article page." }
+      - { label: Publication date, name: date, widget: string, required: false }
+      - { label: Position in category, name: position, widget: number, value_type: int, default: 1, min: 1, hint: "1 = first within its category. Lower numbers appear first." }
+      - { label: Published, name: published, widget: boolean, default: false }
+      - { label: Featured article, name: featured, widget: boolean, default: false }
+      - { label: Teaser, name: teaser, widget: text, required: false }
+      - { label: SEO description, name: seo_description, widget: text, required: false }
+      - { label: Article, name: body, widget: richtext, modes: [rich_text, raw], buttons: [bold, italic, strikethrough, link, heading-two, heading-three, heading-four, quote, bulleted-list, numbered-list], editor_components: [image, code-block] }
+
+  - name: projects
+    create: true
+    delete: true
+    label: Projects
+    label_singular: Project
+    folder: content/projects
+    slug: "{{slug}}"
+    sortable_fields: [position, title]
+    fields:
+      - { label: Slug, name: slug, widget: string }
+      - { label: Project name, name: title, widget: string }
+      - { label: Type, name: type, widget: string, required: false }
+      - { label: Summary, name: summary, widget: text }
+      - label: Points
+        name: points
+        widget: list
+        field: { label: Point, name: point, widget: string }
+      - { label: Logo, name: logo, widget: image, required: false, choose_url: true, media_folder: '/Assets/Media/Images/logos', public_folder: '/Assets/Media/Images/logos' }
+      - { label: Website URL, name: link, widget: string, required: false }
+      - { label: Link text, name: link_label, widget: string, required: false }
+      - { label: Position, name: position, widget: number, value_type: int, default: 1, min: 1 }
+      - { label: Show on home page, name: featured_on_home, widget: boolean, default: false }
+      - { label: Visible, name: visible, widget: boolean, default: true }
+      - { label: Case study, name: case_study, widget: richtext, required: false }
+
+  - name: career
+    create: true
+    delete: true
+    label: Career
+    label_singular: Career entry
+    folder: content/career
+    slug: "{{slug}}"
+    sortable_fields: [position, role]
+    fields:
+      - { label: Role, name: role, widget: string }
+      - { label: Period, name: period, widget: string }
+      - { label: Description, name: description, widget: text }
+      - label: Tags
+        name: tags
+        widget: list
+        field: { label: Tag, name: tag, widget: string }
+      - { label: Position, name: position, widget: number, value_type: int, default: 1, min: 1 }
+      - { label: Visible, name: visible, widget: boolean, default: true }
+
+  - name: badges
+    create: true
+    delete: true
+    label: Badges & qualifications
+    label_singular: Badge
+    folder: content/badges
+    slug: "{{slug}}"
+    sortable_fields: [position, title, category]
+    fields:
+      - { label: Badge name, name: title, widget: string }
+      - { label: Category, name: category, widget: string }
+      - { label: Position, name: position, widget: number, value_type: int, default: 1, min: 1 }
+      - { label: Badge image, name: image, widget: image, required: false, choose_url: true, media_folder: '/Assets/Media/Images/Badges', public_folder: '/Assets/Media/Images/Badges' }
+      - { label: Destination type, name: destination_type, widget: select, options: [external, pdf], default: external }
+      - { label: Destination URL or PDF path, name: destination_url, widget: string, required: false }
+      - { label: Visible, name: visible, widget: boolean, default: true }
+
+
+  - name: pages
+    label: Pages & settings
+    files:
+      - label: Home
+        name: home
+        file: content/pages/home.yml
+        fields:
+          - { label: Page title, name: page_title, widget: string }
+          - { label: Meta description, name: meta_description, widget: text }
+          - { label: Hero eyebrow, name: hero_eyebrow, widget: string }
+          - { label: Hero title, name: hero_title, widget: string }
+          - { label: Hero subtitle, name: hero_subtitle, widget: string }
+          - { label: Hero supporting text, name: hero_supporting_text, widget: string }
+          - { label: Featured work heading, name: featured_heading, widget: string }
+          - { label: Featured work intro, name: featured_intro, widget: text }
+          - { label: Latest article heading, name: latest_heading, widget: string }
+          - { label: Latest article intro, name: latest_intro, widget: text }
+          - { label: LinkedIn section text, name: linkedin_text, widget: text }
+          - { label: Hero image, name: hero_image, widget: image, required: false, choose_url: true }
+          - { label: Hero image alt, name: hero_image_alt, widget: string, required: false }
+          - { label: Featured button label, name: featured_button_label, widget: string, required: false }
+          - { label: Featured button link, name: featured_button_link, widget: string, required: false }
+          - { label: Project link label, name: project_link_label, widget: string, required: false }
+          - { label: Latest eyebrow, name: latest_eyebrow, widget: string, required: false }
+          - { label: Latest button label, name: latest_button_label, widget: string, required: false }
+          - { label: Latest button link, name: latest_button_link, widget: string, required: false }
+          - { label: Linkedin button label, name: linkedin_button_label, widget: string, required: false }
+          - { label: Linkedin button URL, name: linkedin_button_url, widget: string, required: false }
+      - label: Article categories
+        name: article_categories
+        file: content/pages/article-categories.yml
+        fields:
+          - label: Category order (top to bottom)
+            name: categories
+            widget: list
+            hint: "Drag to reorder. Names must match the Category field on each article exactly."
+            field: { label: Category, name: category, widget: string }
+          - { label: Page heading, name: page_heading, widget: string, required: false }
+          - { label: Page intro, name: page_intro, widget: text, required: false }
+      - label: Professional
+        name: professional
+        file: content/pages/professional.yml
+        fields:
+          - { label: Page title, name: page_title, widget: string }
+          - { label: Meta description, name: meta_description, widget: text }
+          - { label: Heading, name: heading, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Cv button label, name: cv_button_label, widget: string, required: false }
+          - { label: Qualifications heading, name: qualifications_heading, widget: string, required: false }
+          - { label: Badges intro, name: badges_intro, widget: text, required: false }
+      - label: Projects
+        name: projects
+        file: content/pages/projects.yml
+        fields:
+          - { label: Page title, name: page_title, widget: string }
+          - { label: Meta description, name: meta_description, widget: text }
+          - { label: Heading, name: heading, widget: string }
+          - { label: Intro, name: intro, widget: text }
+      - label: Business
+        name: business
+        file: content/pages/business.yml
+        fields:
+          - { label: Page title, name: page_title, widget: string }
+          - { label: Meta description, name: meta_description, widget: text }
+          - { label: Hero eyebrow, name: hero_eyebrow, widget: string }
+          - { label: Hero heading, name: hero_heading, widget: string }
+          - { label: Hero paragraph 1, name: hero_paragraph_1, widget: text }
+          - { label: Hero paragraph 2, name: hero_paragraph_2, widget: text }
+          - { label: Services eyebrow, name: services_eyebrow, widget: string }
+          - { label: Services heading, name: services_heading, widget: string }
+          - { label: Services intro, name: services_intro, widget: text }
+          - { label: Process eyebrow, name: process_eyebrow, widget: string }
+          - { label: Process heading, name: process_heading, widget: string }
+          - { label: Digital card eyebrow, name: card_eyebrow, widget: string }
+          - { label: Digital card heading, name: card_heading, widget: string }
+          - { label: Digital card text, name: card_text, widget: text }
+          - { label: CTA eyebrow, name: cta_eyebrow, widget: string }
+          - { label: CTA heading, name: cta_heading, widget: string }
+          - { label: CTA text, name: cta_text, widget: text }
+          - { label: Logo image, name: logo_image, widget: image, required: false, choose_url: true }
+          - { label: Logo alt, name: logo_alt, widget: string, required: false }
+          - { label: Hero button label, name: hero_button_label, widget: string, required: false }
+          - { label: Hero button URL, name: hero_button_url, widget: string, required: false }
+          - { label: Card front image, name: card_front_image, widget: image, required: false, choose_url: true }
+          - { label: Card front alt, name: card_front_alt, widget: string, required: false }
+          - { label: Card back image, name: card_back_image, widget: image, required: false, choose_url: true }
+          - { label: Card back alt, name: card_back_alt, widget: string, required: false }
+          - { label: Card button label, name: card_button_label, widget: string, required: false }
+          - { label: Card button URL, name: card_button_url, widget: string, required: false }
+          - { label: Cta button label, name: cta_button_label, widget: string, required: false }
+          - { label: Cta button URL, name: cta_button_url, widget: string, required: false }
+          - { label: Service 1 title, name: service_1_title, widget: string, required: false }
+          - { label: Service 1 text, name: service_1_text, widget: text, required: false }
+          - { label: Service 2 title, name: service_2_title, widget: string, required: false }
+          - { label: Service 2 text, name: service_2_text, widget: text, required: false }
+          - { label: Service 3 title, name: service_3_title, widget: string, required: false }
+          - { label: Service 3 text, name: service_3_text, widget: text, required: false }
+          - { label: Service 4 title, name: service_4_title, widget: string, required: false }
+          - { label: Service 4 text, name: service_4_text, widget: text, required: false }
+          - { label: Service 5 title, name: service_5_title, widget: string, required: false }
+          - { label: Service 5 text, name: service_5_text, widget: text, required: false }
+          - { label: Service 6 title, name: service_6_title, widget: string, required: false }
+          - { label: Service 6 text, name: service_6_text, widget: text, required: false }
+          - { label: Process 1 title, name: process_1_title, widget: string, required: false }
+          - { label: Process 1 text, name: process_1_text, widget: text, required: false }
+          - { label: Process 2 title, name: process_2_title, widget: string, required: false }
+          - { label: Process 2 text, name: process_2_text, widget: text, required: false }
+          - { label: Process 3 title, name: process_3_title, widget: string, required: false }
+          - { label: Process 3 text, name: process_3_text, widget: text, required: false }
+          - { label: Process 4 title, name: process_4_title, widget: string, required: false }
+          - { label: Process 4 text, name: process_4_text, widget: text, required: false }
+          - { label: Toggle front label, name: toggle_front_label, widget: string, required: false }
+          - { label: Toggle back label, name: toggle_back_label, widget: string, required: false }
+      - label: Contact
+        name: contact
+        file: content/pages/contact.yml
+        fields:
+          - { label: Page title, name: page_title, widget: string }
+          - { label: Meta description, name: meta_description, widget: text }
+          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Heading, name: heading, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Form heading, name: form_heading, widget: string }
+          - { label: Form intro, name: form_intro, widget: text }
+          - { label: Form hint, name: form_hint, widget: string }
+          - { label: Card eyebrow, name: card_eyebrow, widget: string }
+          - { label: Card title, name: card_title, widget: string }
+          - { label: Card text, name: card_text, widget: text }
+          - { label: Card front image, name: card_front_image, widget: image, required: false, choose_url: true }
+          - { label: Card front alt, name: card_front_alt, widget: string, required: false }
+          - { label: Card back image, name: card_back_image, widget: image, required: false, choose_url: true }
+          - { label: Card back alt, name: card_back_alt, widget: string, required: false }
+          - { label: Card button label, name: card_button_label, widget: string, required: false }
+          - { label: Card button URL, name: card_button_url, widget: string, required: false }
+          - { label: Form button label, name: form_button_label, widget: string, required: false }
+          - { label: Form label name, name: form_label_name, widget: string, required: false }
+          - { label: Form label email, name: form_label_email, widget: string, required: false }
+          - { label: Form label topic, name: form_label_topic, widget: string, required: false }
+          - { label: Form label subject, name: form_label_subject, widget: string, required: false }
+          - { label: Form label message, name: form_label_message, widget: string, required: false }
+          - { label: Toggle front label, name: toggle_front_label, widget: string, required: false }
+          - { label: Toggle back label, name: toggle_back_label, widget: string, required: false }
+      - label: Page not found (404)
+        name: not_found
+        file: content/pages/not-found.yml
+        fields:
+          - { label: Page title, name: page_title, widget: string }
+          - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+          - { label: Heading, name: heading, widget: string, required: false }
+          - { label: Text, name: text, widget: text, required: false }
+          - { label: Image, name: image, widget: image, required: false, choose_url: true }
+          - { label: Image alt, name: image_alt, widget: string, required: false }
+          - { label: Search label, name: search_label, widget: string, required: false }
+          - { label: Search placeholder, name: search_placeholder, widget: string, required: false }
+          - { label: Button label, name: button_label, widget: string, required: false }
+          - { label: Button URL, name: button_url, widget: string, required: false }
+      - label: Privacy
+        name: privacy
+        file: content/pages/privacy.yml
+        fields:
+          - { label: Page title, name: page_title, widget: string }
+          - { label: Meta description, name: meta_description, widget: text }
+          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Heading, name: heading, widget: string }
+          - { label: Lead, name: lead, widget: text }
+          - { label: Page content, name: body, widget: richtext }
+      - label: Security
+        name: security
+        file: content/pages/security.yml
+        fields:
+          - { label: Page title, name: page_title, widget: string }
+          - { label: Meta description, name: meta_description, widget: text }
+          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Heading, name: heading, widget: string }
+          - { label: Lead, name: lead, widget: text }
+          - { label: Page content, name: body, widget: richtext }
+      - label: Terms
+        name: terms
+        file: content/pages/terms.yml
+        fields:
+          - { label: Page title, name: page_title, widget: string }
+          - { label: Meta description, name: meta_description, widget: text }
+          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Heading, name: heading, widget: string }
+          - { label: Lead, name: lead, widget: text }
+          - { label: Page content, name: body, widget: richtext }
+      - label: Personal digital card
+        name: card_personal
+        file: content/pages/card-personal.yml
+        fields:
+          - { label: Page title, name: page_title, widget: string }
+          - { label: Heading, name: heading, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Front image, name: front_image, widget: image, required: false, choose_url: true }
+          - { label: Back image, name: back_image, widget: image, required: false, choose_url: true }
+          - { label: Front image alt text, name: front_alt, widget: string }
+          - { label: Back image alt text, name: back_alt, widget: string }
+          - { label: Email link, name: email_url, widget: string }
+          - { label: Website link, name: website_url, widget: string }
+          - { label: Email button text, name: email_label, widget: string }
+          - { label: Website button text, name: website_label, widget: string }
+          - { label: Card switch text, name: switch_text, widget: string }
+          - { label: Card switch link text, name: switch_link_label, widget: string }
+          - { label: Switch link URL, name: switch_link_url, widget: string, required: false }
+          - { label: Toggle front label, name: toggle_front_label, widget: string, required: false }
+          - { label: Toggle back label, name: toggle_back_label, widget: string, required: false }
+      - label: AH Consultancy digital card
+        name: card_consultancy
+        file: content/pages/card-consultancy.yml
+        fields:
+          - { label: Page title, name: page_title, widget: string }
+          - { label: Heading, name: heading, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Front image, name: front_image, widget: image, required: false, choose_url: true }
+          - { label: Back image, name: back_image, widget: image, required: false, choose_url: true }
+          - { label: Front image alt text, name: front_alt, widget: string }
+          - { label: Back image alt text, name: back_alt, widget: string }
+          - { label: Email link, name: email_url, widget: string }
+          - { label: Website link, name: website_url, widget: string }
+          - { label: Email button text, name: email_label, widget: string }
+          - { label: Website button text, name: website_label, widget: string }
+          - { label: Card switch text, name: switch_text, widget: string }
+          - { label: Card switch link text, name: switch_link_label, widget: string }
+          - { label: Switch link URL, name: switch_link_url, widget: string, required: false }
+          - { label: Toggle front label, name: toggle_front_label, widget: string, required: false }
+          - { label: Toggle back label, name: toggle_back_label, widget: string, required: false }
+      - label: CV
+        name: cv
+        file: content/pages/cv.yml
+        fields:
+          - { label: Page title, name: page_title, widget: string }
+          - { label: CV PDF, name: pdf_path, widget: file, required: true }
+          - { label: Viewer title, name: title, widget: string }
+      - label: Site appearance & links
+        name: site
+        file: content/pages/site.yml
+        fields:
+          - { label: Primary colour, name: primary_colour, widget: color }
+          - { label: Secondary colour, name: secondary_colour, widget: color }
+          - { label: Background colour, name: background_colour, widget: color }
+          - { label: Surface colour, name: surface_colour, widget: color }
+          - { label: Text colour, name: text_colour, widget: color }
+          - { label: Muted text colour, name: muted_text_colour, widget: color }
+          - { label: Border colour, name: border_colour, widget: color }
+          - { label: Brand name, name: brand_name, widget: string }
+          - { label: Brand subtitle, name: brand_subtitle, widget: string }
+          - label: Navigation labels
+            name: nav
+            widget: object
+            fields:
+              - { label: Home, name: home, widget: string }
+              - { label: Career, name: career, widget: string }
+              - { label: Business, name: business, widget: string }
+              - { label: Projects, name: projects, widget: string }
+              - { label: Articles, name: articles, widget: string }
+              - { label: Contact, name: contact, widget: string }
+          - { label: Footer text, name: footer_text, widget: string }
+          - { label: LinkedIn, name: linkedin, widget: string }
+          - { label: Facebook, name: facebook, widget: string }
+          - { label: X, name: x, widget: string }
+          - { label: Support/Donate URL, name: support_url, widget: string }
+          - { label: CV PDF path, name: cv_pdf, widget: file, required: false }
+          - { label: Support label, name: support_label, widget: string, required: false }
+          - { label: Privacy label, name: privacy_label, widget: string, required: false }
+          - { label: Security label, name: security_label, widget: string, required: false }
+          - { label: Terms label, name: terms_label, widget: string, required: false }
+          - { label: Brand logo, name: brand_logo, widget: image, required: false, choose_url: true }
+          - { label: Brand logo alt, name: brand_logo_alt, widget: string, required: false }

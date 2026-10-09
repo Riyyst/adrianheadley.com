@@ -1,0 +1,10 @@
+# local-only tooling (never published)
+.venv/
+__pycache__/
+*.pyc
+.local-runtime/
+local_admin_server.py
+dev_watch.py
+local-admin/
+*.bat
+README-LOCAL-TEST.txt

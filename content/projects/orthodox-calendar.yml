@@ -1,0 +1,74 @@
+slug: orthodox-calendar
+title: Orthodox Calendar and Study Bible
+type: Project
+summary: "I brought the Greek and Russian Orthodox calendars together with an Orthodox Study\n                Bible reader\
+  \ so the daily calendar, scripture and study material can all be reached\n                from one place."
+points:
+- Includes both Greek and Russian calendar views with daily commemorations, fasting guidance, and feast days.
+- Adds an Orthodox Study Bible section so scripture can be read alongside the calendar.
+- Keeps the experience simple, reflective, and easy to use across desktop and mobile.
+logo: ../Assets/Media/Images/logos/orthodox-cross-logo.png
+link: https://riyyst.github.io/Orthodox-Calendars/index.html
+link_label: Visit Orthodox Calendars
+position: 2
+featured_on_home: true
+visible: true
+case_study: '### Why I built it
+
+
+  This started as separate calendar projects. I wanted a cleaner way to check the day without jumping between different sites
+  and sources, so I eventually brought the Greek and Russian calendars together.
+
+
+  The Study Bible grew from the same idea. The calendar gives the day its context, and the reader gives somewhere to continue
+  reading without leaving the site.
+
+
+  01
+
+  ### The daily calendar
+
+
+  The calendar brings together commemorations, fasting guidance, feast days and scripture readings. Greek and Russian views
+  remain separate where they need to be, while the overall design and controls stay familiar.
+
+
+  02
+
+  ### The reading side
+
+
+  #### Study Bible
+
+
+  A dedicated reading room for the Orthodox Study Bible, with book and chapter navigation.
+
+
+  #### Daily scripture
+
+
+  Readings sit alongside the calendar so the day can be followed from one place.
+
+
+  #### Language
+
+
+  The calendar can stay in the selected language as you move between dates and content.
+
+
+  #### Read aloud
+
+
+  Optional speech controls make prayers and scripture easier to listen to as well as read.
+
+
+  03
+
+  ### What I wanted from it
+
+
+  I have tried to keep the site calm and straightforward. There is quite a lot of information behind each day, but it should
+  still feel easy to open, find what you need and read without the interface getting in the way.
+
+
+  [Visit Orthodox Calendars](https://riyyst.github.io/Orthodox-Calendars/index.html)'

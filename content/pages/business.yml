@@ -1,0 +1,61 @@
+page_title: Business | Adrian Headley
+meta_description: AH Consultancy provides practical support with small websites, process tools, data analysis, social media,
+  copywriting and business documents across the UK.
+hero_eyebrow: AH Consultancy
+hero_heading: Practical support for businesses that want things to work better.
+hero_paragraph_1: I use my experience across technology, operations, administration and business improvement to help with
+  the jobs that often sit between departments or never quite make it to the top of the list.
+hero_paragraph_2: The aim is simple. Understand what is getting in the way, find a workable solution, and leave you with something
+  useful.
+logo_image: ../Assets/Media/Images/Business/ahonsultancylogo.png
+logo_alt: AH Consultancy logo
+hero_button_label: Visit AH Consultancy
+hero_button_url: https://www.ahconsultancy.uk/
+services_eyebrow: What I can help with
+services_heading: Services
+services_intro: I keep the offer broad enough to be useful, but focused on work I can deliver properly.
+process_eyebrow: How I work
+process_heading: Keep it straightforward
+card_eyebrow: Digital business card
+card_heading: My AH Consultancy card, made interactive.
+card_text: Digital business card
+card_front_image: ../Assets/card-consultancy-front-real-hq.png
+card_front_alt: Front of AH Consultancy business card
+card_back_image: ../Assets/card-consultancy-back-real-hq.png
+card_back_alt: Back of AH Consultancy business card
+card_button_label: View digital card
+card_button_url: card-consultancy.html
+cta_eyebrow: Have something in mind?
+cta_heading: Tell me what you are trying to sort out.
+cta_text: You do not need to know exactly what the solution should be. A short explanation of the problem is enough to start.
+cta_button_label: Contact me
+cta_button_url: https://www.ahconsultancy.uk/contact/
+service_1_title: Small websites
+service_1_text: Simple, responsive websites for small businesses, projects and organisations that need a professional web
+  presence without unnecessary complexity.
+service_2_title: Process and improvement tools
+service_2_text: Small digital tools, forms and workflows that remove repetitive work, make information easier to use, or solve
+  a specific operational problem.
+service_3_title: Data analysis and reporting
+service_3_text: Help turning spreadsheets and operational data into something clearer, whether that is a report, dashboard,
+  analysis or a better way of maintaining the information.
+service_4_title: Social media
+service_4_text: Practical support with planning, creating and managing content where a business needs a more consistent presence
+  but does not need a large agency.
+service_5_title: Copywriting
+service_5_text: Clear website, service and business copy written to sound natural and make the important information easier
+  for people to understand.
+service_6_title: Business documents
+service_6_text: Templates, policies, workflows and other working documents designed around how the organisation actually operates
+  rather than a generic template.
+process_1_title: Understand it
+process_1_text: We start with what you need, what is currently happening, and what a useful result would actually look like.
+process_2_title: Work out the best route
+process_2_text: I will suggest a practical approach, including where a simpler option is likely to do the job better.
+process_3_title: Build or improve it
+process_3_text: I carry out the agreed work and keep the focus on something usable, maintainable and proportionate to the
+  problem.
+process_4_title: Hand it over clearly
+process_4_text: You get the finished work with the information you need to use it, manage it or take it forward.
+toggle_front_label: Front
+toggle_back_label: Back
