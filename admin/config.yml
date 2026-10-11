@@ -34,7 +34,7 @@ collections:
       - { label: Cover image, name: cover_image, widget: image, required: false, choose_url: true }
       - { label: Article image, name: article_image, widget: image, required: false, choose_url: true, hint: "Optional image shown beside the article text on the dedicated article page." }
       - { label: Publication date, name: date, widget: string, required: false }
-      - { label: Position in category, name: position, widget: number, value_type: int, default: 1, min: 1, hint: "1 = first within its category. Lower numbers appear first." }
+      - { label: Position in category, name: position, widget: number, value_type: int, default: 1, hint: "1 = first within its category. Lower numbers appear first." }
       - { label: Published, name: published, widget: boolean, default: false }
       - { label: Featured article, name: featured, widget: boolean, default: false }
       - { label: Teaser, name: teaser, widget: text, required: false }
@@ -47,6 +47,8 @@ collections:
     label: Projects
     label_singular: Project
     folder: content/projects
+    extension: yml
+    format: yml
     slug: "{{slug}}"
     sortable_fields: [position, title]
     fields:
@@ -61,7 +63,7 @@ collections:
       - { label: Logo, name: logo, widget: image, required: false, choose_url: true, media_folder: '/Assets/Media/Images/logos', public_folder: '/Assets/Media/Images/logos' }
       - { label: Website URL, name: link, widget: string, required: false }
       - { label: Link text, name: link_label, widget: string, required: false }
-      - { label: Position, name: position, widget: number, value_type: int, default: 1, min: 1 }
+      - { label: Position, name: position, widget: number, value_type: int, default: 1 }
       - { label: Show on home page, name: featured_on_home, widget: boolean, default: false }
       - { label: Visible, name: visible, widget: boolean, default: true }
       - { label: Case study, name: case_study, widget: richtext, required: false }
@@ -72,6 +74,9 @@ collections:
     label: Career
     label_singular: Career entry
     folder: content/career
+    extension: yml
+    format: yml
+    identifier_field: role
     slug: "{{slug}}"
     sortable_fields: [position, role]
     fields:
@@ -82,7 +87,7 @@ collections:
         name: tags
         widget: list
         field: { label: Tag, name: tag, widget: string }
-      - { label: Position, name: position, widget: number, value_type: int, default: 1, min: 1 }
+      - { label: Position, name: position, widget: number, value_type: int, default: 1 }
       - { label: Visible, name: visible, widget: boolean, default: true }
 
   - name: badges
@@ -91,16 +96,19 @@ collections:
     label: Badges & qualifications
     label_singular: Badge
     folder: content/badges
+    extension: yml
+    format: yml
     slug: "{{slug}}"
     sortable_fields: [position, title, category]
     fields:
       - { label: Badge name, name: title, widget: string }
       - { label: Category, name: category, widget: string }
-      - { label: Position, name: position, widget: number, value_type: int, default: 1, min: 1 }
+      - { label: Position, name: position, widget: number, value_type: int, default: 1 }
       - { label: Badge image, name: image, widget: image, required: false, choose_url: true, media_folder: '/Assets/Media/Images/Badges', public_folder: '/Assets/Media/Images/Badges' }
       - { label: Destination type, name: destination_type, widget: select, options: [external, pdf], default: external }
       - { label: Destination URL or PDF path, name: destination_url, widget: string, required: false }
       - { label: Visible, name: visible, widget: boolean, default: true }
+      - { label: Slug, name: slug, widget: string, required: false, hint: "Leave unchanged on existing badges. Optional for new ones." }
 
 
   - name: pages
