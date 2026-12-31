@@ -1,0 +1,102 @@
+/* Keep the introduction on the site gradient and let the article span the page. */
+#main-home .home-featured-work {
+  padding-block: clamp(2.8rem, 5vw, 4rem) clamp(4rem, 7vw, 6rem);
+}
+#main-home .home-featured-grid {
+  gap: 3rem clamp(1.35rem, 2.7vw, 2.5rem);
+  margin-block: 2.25rem;
+}
+#main-home .home-featured-card {
+  flex-direction: column;
+  gap: 1.2rem;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+#main-home .home-featured-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.68;
+  object-fit: contain;
+  padding: 9% 15%;
+  background: color-mix(in srgb, var(--managed-primary) 10%, white);
+  transition: filter .2s;
+}
+#main-home .home-featured-card img[src$="tools-logo.png"] {
+  background: color-mix(in srgb, var(--managed-secondary) 12%, white);
+}
+#main-home .home-featured-card img[src$="churchfinder-logo.png"] {
+  background: #142543;
+  padding: 4% 12%;
+}
+#main-home .home-featured-card:is(:hover,:focus-visible) img { filter: brightness(.93) }
+#main-home .home-featured-card:is(:hover,:focus-visible) .home-card-link { text-decoration: underline }
+#main-home .home-card-link { padding-top: 1rem }
+#main-home .home-latest-article {
+  max-width: none;
+  padding-block: clamp(4rem, 7vw, 6rem);
+  background: var(--bg-alt);
+}
+#main-home .home-latest-layout {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+#main-home .home-linkedin-section { padding-block: clamp(4rem, 7vw, 6rem) }
+@media (max-width: 760px) {
+  #main-home .home-featured-grid { max-width: 26rem; margin-inline: auto }
+  #main-home .home-featured-card { gap: 1rem }
+}
+
+/* Personal introduction */
+#main-home .hero-inner {
+  grid-template-columns: auto minmax(0,1fr);
+  max-width: 890px;
+  gap: clamp(1.6rem,4vw,3.25rem);
+  padding-block: clamp(3rem,6vw,5rem) clamp(2rem,4vw,3.5rem);
+}
+#main-home .hero-avatar-frame {
+  width: clamp(128px,15vw,156px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  padding: 4px;
+  box-shadow: 0 6px 20px rgb(26 53 94 / 12%);
+}
+#main-home .hero-avatar-img { display:block; border-radius: 50%; object-position: 50% 45% }
+#main-home .hero .eyebrow {
+  margin: 0 0 .45rem;
+  color: var(--accent);
+  font-size: .96rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#main-home .hero-title { font-size: clamp(2rem,4.2vw,3rem); letter-spacing: -.042em; margin: 0 0 .85rem }
+#main-home .hero-title .highlight { background-image: linear-gradient(110deg,var(--accent) 20%,#087fa2 95%) }
+#main-home .hero-subtitle { margin: 0; max-width: 34rem; font-size: 1rem; line-height: 1.75; text-wrap: balance }
+@media (min-width: 48rem) {
+  #main-home .hero-subtitle::first-line { color: var(--text); font-weight: 500 }
+}
+@media (max-width: 42rem) {
+  #main-home .hero-inner { grid-template-columns: minmax(0,1fr); text-align: center; gap: 1.2rem; padding-block: 2.4rem 1.25rem }
+  #main-home .hero-avatar-wrap { justify-content: center }
+  #main-home .hero-avatar-frame { width: 118px }
+  #main-home .hero-title { font-size: clamp(1.72rem,7.7vw,2.25rem) }
+  #main-home .hero-subtitle { margin: auto; font-size: .95rem; line-height: 1.65; text-wrap: balance }
+}
+
+/* Give the gradient room to paint the descenders, including a final y. */
+#main-home .hero-title { line-height: 1.24; overflow: visible }
+#main-home .hero-title .highlight {
+  padding: .08em .07em .2em .02em;
+  margin-inline: -.02em -.07em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

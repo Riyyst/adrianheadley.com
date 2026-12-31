@@ -827,202 +827,11 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 
 
-/* Project case studies */
-const fallbackProjectCaseStudies={
-  tools:{
-    title:"Tools",
-    summary:"A collection of browser tools I built to keep everyday jobs quick, simple and private.",
-    body:`
-      <section class="case-study-intro" aria-label="Tools overview">
-        <h3>Why I built it</h3>
-        <p>I kept finding myself using a different website for every small job. Resize an image, compare some text, generate a QR code, split a PDF, check metadata. None of these things should take much effort.</p>
-        <p>Tools is my answer to that. I wanted one place I could open, get the job done and move on, without accounts, clutter or unnecessary steps.</p>
-      </section>
-
-      <section class="case-study-section">
-        <span class="case-study-number">01</span>
-        <h3>Privacy was important from the start</h3>
-        <p>Where something can be processed in the browser, that is how I prefer to do it. A simple task should not mean uploading a personal file to another server if it does not need to leave your device.</p>
-      </section>
-
-      <section class="case-study-section">
-        <span class="case-study-number">02</span>
-        <h3>What is there</h3>
-        <div class="case-study-simple-grid">
-          <div>
-            <h4>Text and data</h4>
-            <p>Word counting, case conversion, find and replace, text comparison and converters.</p>
-          </div>
-          <div>
-            <h4>Files and media</h4>
-            <p>PDF utilities, image tools, metadata tools, compression and conversion.</p>
-          </div>
-          <div>
-            <h4>Security</h4>
-            <p>Encryption, hashing, password utilities and other privacy-focused tools.</p>
-          </div>
-          <div>
-            <h4>Everyday jobs</h4>
-            <p>QR codes, barcodes, date and time tools, and other things I regularly find useful.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-study-section">
-        <span class="case-study-number">03</span>
-        <h3>How I keep it</h3>
-        <p>The site uses a lightweight HTML, CSS and JavaScript front end. I keep the layout consistent so new tools can be added without making the site harder to use. It is a project I expect to keep expanding whenever I find another genuinely useful tool to add.</p>
-      </section>
-
-      <div class="case-study-visit">
-        <a class="btn primary-btn" href="https://tools.adrianheadley.com/" target="_blank" rel="noopener noreferrer">Visit Tools</a>
-      </div>`
-  },
-  "orthodox-calendar":{
-    title:"Orthodox Calendar and Study Bible",
-    summary:"A single place for the Greek and Russian Orthodox calendars, daily readings and the Orthodox Study Bible.",
-    body:`
-      <section class="case-study-intro" aria-label="Orthodox Calendar and Study Bible overview">
-        <h3>Why I built it</h3>
-        <p>This started as separate calendar projects. I wanted a cleaner way to check the day without jumping between different sites and sources, so I eventually brought the Greek and Russian calendars together.</p>
-        <p>The Study Bible grew from the same idea. The calendar gives the day its context, and the reader gives somewhere to continue reading without leaving the site.</p>
-      </section>
-
-      <section class="case-study-section">
-        <span class="case-study-number">01</span>
-        <h3>The daily calendar</h3>
-        <p>The calendar brings together commemorations, fasting guidance, feast days and scripture readings. Greek and Russian views remain separate where they need to be, while the overall design and controls stay familiar.</p>
-      </section>
-
-      <section class="case-study-section">
-        <span class="case-study-number">02</span>
-        <h3>The reading side</h3>
-        <div class="case-study-simple-grid">
-          <div>
-            <h4>Study Bible</h4>
-            <p>A dedicated reading room for the Orthodox Study Bible, with book and chapter navigation.</p>
-          </div>
-          <div>
-            <h4>Daily scripture</h4>
-            <p>Readings sit alongside the calendar so the day can be followed from one place.</p>
-          </div>
-          <div>
-            <h4>Language</h4>
-            <p>The calendar can stay in the selected language as you move between dates and content.</p>
-          </div>
-          <div>
-            <h4>Read aloud</h4>
-            <p>Optional speech controls make prayers and scripture easier to listen to as well as read.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-study-section">
-        <span class="case-study-number">03</span>
-        <h3>What I wanted from it</h3>
-        <p>I have tried to keep the site calm and straightforward. There is quite a lot of information behind each day, but it should still feel easy to open, find what you need and read without the interface getting in the way.</p>
-      </section>
-
-      <div class="case-study-visit">
-        <a class="btn primary-btn" href="https://riyyst.github.io/Orthodox-Calendars/index.html" target="_blank" rel="noopener noreferrer">Visit Orthodox Calendars</a>
-      </div>`
-  },
-  churchfinder:{
-    title:"ChurchFinder",
-    summary:"A UK church discovery project built around useful information, maps and simple search.",
-    body:`
-      <section class="case-study-intro" aria-label="ChurchFinder overview">
-        <h3>Why I started it</h3>
-        <p>Finding a church can be surprisingly awkward. Useful information is often spread across maps, parish websites, social media pages and directories, and some of it can be out of date.</p>
-        <p>I started ChurchFinder to bring the basics into one place and make it easier to discover churches whether you are local, travelling, or looking somewhere new.</p>
-      </section>
-
-      <section class="case-study-section">
-        <span class="case-study-number">01</span>
-        <h3>What matters most</h3>
-        <p>The project is centred on search and maps, but the useful part is the information behind each result. Denomination, address, service times, accessibility, photos and other practical details should be easy to find before somebody decides to visit.</p>
-      </section>
-
-      <section class="case-study-section">
-        <span class="case-study-number">02</span>
-        <h3>Where I want it to go</h3>
-        <div class="case-study-simple-grid">
-          <div>
-            <h4>Better discovery</h4>
-            <p>Search by place and browse churches visually on a map instead of relying on a long directory.</p>
-          </div>
-          <div>
-            <h4>Useful profiles</h4>
-            <p>Give each church enough practical information to help somebody decide whether it is worth a visit.</p>
-          </div>
-          <div>
-            <h4>Accurate information</h4>
-            <p>Allow churches to take ownership of their page and keep important details up to date.</p>
-          </div>
-          <div>
-            <h4>Room to grow</h4>
-            <p>Build the core properly first, then add things such as saved churches, events and other useful features.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-study-section">
-        <span class="case-study-number">03</span>
-        <h3>Still a work in progress</h3>
-        <p>ChurchFinder is the earliest-stage project of the three. I am deliberately building it in stages because the usefulness of the site will depend on good data and a simple experience, rather than adding features for the sake of it.</p>
-      </section>
-
-      <div class="case-study-visit">
-        <a class="btn primary-btn" href="https://ChurchFinder.uk" target="_blank" rel="noopener noreferrer">Visit ChurchFinder.uk</a>
-      </div>`
-  }
-};
-
-const projectCaseStudies = (AH.projectCaseStudies && Object.keys(AH.projectCaseStudies).length) ? AH.projectCaseStudies : fallbackProjectCaseStudies;
-
-function openProjectCaseStudy(projectId){
-  const project=projectCaseStudies[projectId];
-  if(!project)return;
-  openModal(()=>`
-    <div class="overlay-header project-case-study-header">
-      <span class="case-study-eyebrow">Project case study</span>
-      <h2 id="modal-title">${project.title}</h2>
-      <p>${project.summary}</p>
-    </div>
-    <div class="overlay-body project-case-study-body">
-      ${project.body}
-    </div>
-  `);
+// Preserve bookmarks from the earlier project viewer.
+if(document.querySelector('#main-projects')){
+  const slug=new URLSearchParams(location.search).get('project');
+  if(slug) document.getElementById(slug)?.scrollIntoView();
 }
-
-function initProjectCaseStudies(){
-  document.querySelectorAll("[data-project-case-study]").forEach(card=>{
-    const open=()=>openProjectCaseStudy(card.dataset.projectCaseStudy);
-    card.addEventListener("click",event=>{
-      if(event.target.closest("a,button"))return;
-      open();
-    });
-    card.addEventListener("keydown",event=>{
-      if(event.target.closest("a,button"))return;
-      if(event.key==="Enter"||event.key===" "){
-        event.preventDefault();
-        open();
-      }
-    });
-  });
-}
-
-function openProjectCaseStudyFromUrl(){
-  const params=new URLSearchParams(window.location.search);
-  const projectId=params.get("project");
-  if(projectId&&projectCaseStudies[projectId])openProjectCaseStudy(projectId);
-}
-
-document.addEventListener("DOMContentLoaded",()=>{
-  initProjectCaseStudies();
-  openProjectCaseStudyFromUrl();
-});
-
 
 /* === Site-wide search === */
 const fallbackSiteSearchCertifications = [{"title": "Business Administrator Diploma", "category": "Diplomas"}, {"title": "Leadership and Followership", "category": "Business"}, {"title": "Effective Communication in the Workplace", "category": "Business"}, {"title": "Working in Teams", "category": "Business"}, {"title": "Developing Career Resilience", "category": "Business"}, {"title": "Diversity and Inclusion in the Workplace", "category": "Business"}, {"title": "Succeed in the Workplace", "category": "Education & Development"}, {"title": "Becoming an Ethical Researcher", "category": "Education & Development"}, {"title": "Cyber Fundamentals", "category": "IT Career Paths"}, {"title": "Technical Fundamentals", "category": "IT Career Paths"}, {"title": "Security Hygiene", "category": "IT Career Paths"}, {"title": "Management, Risk, and Compliance", "category": "IT Career Paths"}, {"title": "Windows Concepts", "category": "IT Fundamentals"}, {"title": "Windows Basics", "category": "IT Fundamentals"}, {"title": "Networking", "category": "IT Fundamentals"}, {"title": "Introduction to Networking", "category": "IT Fundamentals"}, {"title": "Linux Command Line", "category": "IT Fundamentals"}, {"title": "Introduction to Cryptography", "category": "IT Fundamentals"}, {"title": "Modern Encryption", "category": "IT Fundamentals"}, {"title": "Historic Encryption", "category": "IT Fundamentals"}, {"title": "Encoding", "category": "IT Fundamentals"}, {"title": "Ethics & Laws", "category": "IT Fundamentals"}, {"title": "Cyber 101", "category": "IT Fundamentals"}, {"title": "Social Engineering", "category": "IT Fundamentals"}, {"title": "Data Handling", "category": "IT Fundamentals"}, {"title": "Browsing Securely", "category": "IT Fundamentals"}, {"title": "Cyber Safety", "category": "IT Fundamentals"}, {"title": "Physical Security", "category": "IT Fundamentals"}, {"title": "Digital Footprint", "category": "IT Fundamentals"}, {"title": "Staying Safe Online", "category": "IT Fundamentals"}, {"title": "Introduction to Penetration Testing", "category": "Offensive Cyber"}, {"title": "Introduction to Penetration Test Programs", "category": "Offensive Cyber"}, {"title": "Introducing the Cyber Kill Chain", "category": "Offensive Cyber"}, {"title": "Active Directory Basics", "category": "Offensive Cyber"}, {"title": "Vulnerability Management", "category": "Defensive Cyber"}, {"title": "Threat Hunting - Theory", "category": "Defensive Cyber"}, {"title": "Introduction to Digital Forensics", "category": "Defensive Cyber"}, {"title": "Security Reporting and Responsiveness", "category": "Defensive Cyber"}, {"title": "Device Security", "category": "Defensive Cyber"}, {"title": "Range Exercise Prep: Artica Defensive – Investigation Fundamentals", "category": "Defensive Cyber"}, {"title": "Security Headers", "category": "Application Security"}, {"title": "Git Security", "category": "Application Security"}, {"title": "Authentication", "category": "Application Security"}, {"title": "Secure Fundamentals", "category": "Application Security"}, {"title": "CISA and NSA Kubernetes Hardening Guidance", "category": "Cloud Security"}, {"title": "Zero Trust in the Cloud", "category": "Cloud Security"}, {"title": "AI Fundamentals", "category": "Artificial Intelligence"}, {"title": "AI Foundations", "category": "Artificial Intelligence"}, {"title": "AI for Business", "category": "Artificial Intelligence"}, {"title": "Business Impact Analysis", "category": "Crisis Management"}, {"title": "Business Continuity 101", "category": "Crisis Management"}, {"title": "Crisis Management 101", "category": "Crisis Management"}, {"title": "NIST – Security and Privacy Controls for Information Systems and Organizations (800-53)", "category": "Management, Risk & Compliance"}, {"title": "NCSC - Cloud Security Guidance", "category": "Management, Risk & Compliance"}, {"title": "MITRE ATT&CK", "category": "Management, Risk & Compliance"}, {"title": "Cyber for Board Members", "category": "Management, Risk & Compliance"}, {"title": "Cyber for Executives", "category": "Management, Risk & Compliance"}, {"title": "Risk", "category": "Management, Risk & Compliance"}, {"title": "Compliance", "category": "Management, Risk & Compliance"}, {"title": "Data Privacy", "category": "Management, Risk & Compliance"}, {"title": "NIST – Guidelines on Security and Privacy in Public Cloud Computing (800-144)", "category": "Management, Risk & Compliance"}, {"title": "Human Factors in Cybersecurity", "category": "Management, Risk & Compliance"}, {"title": "OWASP Top 10", "category": "Management, Risk & Compliance"}, {"title": "ISO 22381 - Security and Resilience for Identification Systems", "category": "Management, Risk & Compliance"}, {"title": "ISO 27001 - Information Security Management Systems", "category": "Management, Risk & Compliance"}, {"title": "ISO 27014 - Governance of Information Security", "category": "Management, Risk & Compliance"}, {"title": "ISO 27018 - Protecting Private Data in Public Clouds", "category": "Management, Risk & Compliance"}, {"title": "ISO 28000 - Security Management Systems for Supply Chains", "category": "Management, Risk & Compliance"}, {"title": "ISO 31000 - Risk Management", "category": "Management, Risk & Compliance"}, {"title": "Range Exercise Prep: Op. Palisade – Investigation Fundamentals", "category": "Challenges & Scenarios"}];
@@ -1041,9 +850,9 @@ const fallbackSiteSearchBaseIndex = [
   {title:"AH Consultancy Digital Business Card",type:"Business",description:"Interactive AH Consultancy business card with contact details, email and website links.",path:"Pages/card-consultancy.html",keywords:"digital business card consultancy contact QR email website"},
   {title:"My CV",type:"Career",description:"View my full CV.",path:"Pages/professional.html?focus=full%20CV",keywords:"curriculum vitae resume experience employment qualifications"},
 
-  {title:"Tools",type:"Project",description:"Privacy-focused browser tools for useful everyday tasks.",path:"Pages/projects.html?project=tools",keywords:"HTML CSS JavaScript privacy PDF image QR encryption hashing utilities"},
-  {title:"Orthodox Calendar and Study Bible",type:"Project",description:"Greek and Russian Orthodox calendars with scripture and a Study Bible reader.",path:"Pages/projects.html?project=orthodox-calendar",keywords:"orthodox Greek Russian calendar bible scripture liturgy prayers study"},
-  {title:"ChurchFinder",type:"Project",description:"A UK church discovery project built around maps, search and useful information.",path:"Pages/projects.html?project=churchfinder",keywords:"church finder map denomination services accessibility UK"},
+  {title:"Tools",type:"Project",description:"Privacy-focused browser tools for useful everyday tasks.",path:"Pages/projects.html#tools",keywords:"HTML CSS JavaScript privacy PDF image QR encryption hashing utilities"},
+  {title:"Daily Orthodox Life",type:"Project",description:"Greek and Russian Orthodox calendars with scripture and a Study Bible reader.",path:"Pages/projects.html#orthodox-calendar",keywords:"orthodox Greek Russian calendar bible scripture liturgy prayers study"},
+  {title:"ChurchFinder",type:"Project",description:"A UK church discovery project built around maps, search and useful information.",path:"Pages/projects.html#churchfinder",keywords:"church finder map denomination services accessibility UK"},
 
   {title:"Time Is Money",type:"Article",description:"Every Second Your Site Wastes Costs You Sales. Research on website speed, conversions and customer abandonment.",path:"Pages/articles.html?book=time-is-money&page=cover",keywords:"business article ecommerce e-commerce website speed performance Core Web Vitals conversion sales bounce mobile Deloitte Google Akamai"},
   {title:"What is this website?",type:"Article",description:"A short introduction to this website and what you can find here.",path:"Pages/articles.html?book=what-is-this-website&page=cover",keywords:"article introduction website portfolio purpose"},
@@ -1301,3 +1110,26 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
 })();
 
+
+// Track the readable article, excluding the footer and any decorative image.
+(() => {
+  const bar=document.querySelector('.reading-progress');
+  const article=document.querySelector('.article-detail-body');
+  if(!bar || !article) return;
+  let pending=false;
+  function update(){
+    pending=false;
+    const end=article.getBoundingClientRect().bottom+window.scrollY-window.innerHeight;
+    bar.value=end<=0 ? 100 : Math.max(0,Math.min(100,100*window.scrollY/end));
+  }
+  function queue(){
+    if(pending) return;
+    pending=true;
+    requestAnimationFrame(update);
+  }
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',queue);
+  addEventListener('pageshow',queue);
+  if(window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
+  update();
+})();

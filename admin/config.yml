@@ -66,7 +66,6 @@ collections:
       - { label: Position, name: position, widget: number, value_type: int, default: 1 }
       - { label: Show on home page, name: featured_on_home, widget: boolean, default: false }
       - { label: Visible, name: visible, widget: boolean, default: true }
-      - { label: Case study, name: case_study, widget: richtext, required: false }
 
   - name: career
     create: true
@@ -348,6 +347,16 @@ collections:
         name: site
         file: content/pages/site.yml
         fields:
+          - label: Seasonal greetings
+            name: greetings
+            widget: object
+            required: false
+            hint: "Choose one greeting for the first homepage visit per tab. Publish to apply changes. If several are on, the first enabled greeting below takes priority. Turn all four off for no banner."
+            fields:
+              - { label: "New Year's", name: new_year, widget: boolean, required: false, default: false }
+              - { label: Easter, name: easter, widget: boolean, required: false, default: false }
+              - { label: Halloween, name: halloween, widget: boolean, required: false, default: false }
+              - { label: Christmas, name: christmas, widget: boolean, required: false, default: false }
           - { label: Primary colour, name: primary_colour, widget: color }
           - { label: Secondary colour, name: secondary_colour, widget: color }
           - { label: Background colour, name: background_colour, widget: color }

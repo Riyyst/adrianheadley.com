@@ -26,3 +26,8 @@ nav:
   articles: Articles
   contact: Contact
 cv_pdf: ../Assets/Documents/CV-Website-Version.pdf
+greetings:
+  new_year: false
+  easter: false
+  halloween: false
+  christmas: false

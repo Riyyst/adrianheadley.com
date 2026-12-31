@@ -1,0 +1,43 @@
+.seasonal-greeting {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: .75rem 0;
+  min-height: clamp(76px,8vw,98px);
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 120%,#254f99,#101d48 75%);
+  color: #fff5d6;
+}
+.seasonal-greeting[data-season=easter] {
+  background: linear-gradient(105deg,#b9e2d6,#fff9dd 50%,#b9e2d6);
+  color: #12473a;
+}
+.seasonal-greeting[data-season=halloween] {
+  background: radial-gradient(ellipse at 50% 120%,#593054,#201832 76%);
+  color: #ffcc83;
+}
+.seasonal-greeting[data-season=christmas] {
+  background: radial-gradient(ellipse at 50% 120%,#14604c,#06342e 75%);
+}
+.seasonal-greeting strong {
+  font: italic 600 clamp(1.12rem,3vw,2.25rem)/1.15 Georgia,serif;
+  letter-spacing: -.025em;
+  max-width: 56%;
+  text-wrap: balance;
+}
+.seasonal-greeting svg {
+  position: absolute;
+  width: min(22%, 270px);
+  height: 100%;
+  right: 75%;
+  pointer-events: none;
+}
+.seasonal-greeting svg:last-child { left: 75%; right:auto; transform:scaleX(-1) }
+.seasonal-greeting g { transform-box:fill-box; transform-origin:center bottom }
+@media(max-width:650px){
+  .seasonal-greeting svg { width: 28%; right:74% }
+  .seasonal-greeting svg:last-child { left:74% }
+  .seasonal-greeting strong { max-width:46% }
+}

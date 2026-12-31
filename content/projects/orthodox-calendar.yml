@@ -1,5 +1,5 @@
 slug: orthodox-calendar
-title: Orthodox Calendar and Study Bible
+title: Daily Orthodox Life
 type: Project
 summary: "I brought the Greek and Russian Orthodox calendars together with an Orthodox Study\n                Bible reader\
   \ so the daily calendar, scripture and study material can all be reached\n                from one place."
@@ -8,8 +8,8 @@ points:
 - Adds an Orthodox Study Bible section so scripture can be read alongside the calendar.
 - Keeps the experience simple, reflective, and easy to use across desktop and mobile.
 logo: ../Assets/Media/Images/logos/orthodox-cross-logo.png
-link: https://riyyst.github.io/Orthodox-Calendars/index.html
-link_label: Visit Orthodox Calendars
+link: https://www.dailyorthodoxlife.com/
+link_label: Visit Daily Orthodox Life
 position: 2
 featured_on_home: true
 visible: true
@@ -71,4 +71,4 @@ case_study: '### Why I built it
   still feel easy to open, find what you need and read without the interface getting in the way.
 
 
-  [Visit Orthodox Calendars](https://riyyst.github.io/Orthodox-Calendars/index.html)'
+  [Visit Daily Orthodox Life](https://www.dailyorthodoxlife.com/)'

@@ -273,12 +273,11 @@ def main():
     search=[]
     static_pages=[('Home','index.html'),('Career','Pages/professional.html'),('Business','Pages/business.html'),('Projects','Pages/projects.html'),('Articles','Pages/articles.html'),('Contact','Pages/contact.html'),('Privacy','Pages/privacy.html'),('Security & Trust','Pages/security.html'),('Terms of Use','Pages/terms.html')]
     for title,path in static_pages: search.append({'title':title,'type':'Page','description':title,'path':path,'keywords':title})
-    for p in projects: search.append({'title':p.get('title',''),'type':'Project','description':p.get('summary',''),'path':f"Pages/projects.html?project={p.get('slug','')}",'keywords':' '.join(p.get('points',[]))})
+    for p in projects: search.append({'title':p.get('title',''),'type':'Project','description':p.get('summary',''),'path':f"Pages/projects.html#{p.get('slug','')}",'keywords':' '.join(p.get('points',[]))})
     for a in articles: search.append({'title':a.get('title',''),'type':'Article','description':a.get('teaser',a.get('subtitle','')),'path':f"Pages/articles/{a.get('slug','')}.html",'keywords':f"{a.get('category','')} {a.get('subtitle','')}"})
     for c in career: search.append({'title':c.get('role',''),'type':'Career','description':c.get('description',''),'path':f"Pages/professional.html?focus={c.get('role','')}",'keywords':' '.join(c.get('tags',[]))})
     for b in badges: search.append({'title':b.get('title',''),'type':'Certification','description':b.get('category',''),'path':f"Pages/professional.html?focus={b.get('title','')}",'keywords':b.get('category','')})
-    project_cases={p.get('slug',''):{'title':p.get('title',''),'summary':p.get('summary',''),'body':render(p.get('case_study',''))} for p in projects if p.get('case_study')}
-    data={'career':career,'projects':projects,'articles':articles,'articleBooks':article_books(articles),'badges':badges,'searchIndex':search,'site':site,'projectCaseStudies':project_cases}
+    data={'career':career,'projects':projects,'articles':articles,'articleBooks':article_books(articles),'badges':badges,'searchIndex':search,'site':site}
     (ROOT/'Assets/content-data.js').write_text('window.AHContent = '+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
     # theme
     primary=site.get('primary_colour','#2563EB'); secondary=site.get('secondary_colour','#22C1C3'); bg=site.get('background_colour','#F5F5F7'); surface=site.get('surface_colour','#FFFFFF'); textc=site.get('text_colour','#111827'); muted=site.get('muted_text_colour','#4B5563'); border=site.get('border_colour','#E5E7EB')
@@ -330,14 +329,18 @@ def main():
         fc.clear()
         for p in projects:
             if not p.get('featured_on_home',False): continue
-            a=s.new_tag('a',attrs={'class':'home-featured-card','href':p.get('link') or f"Pages/projects.html?project={p.get('slug','')}"});
+            a=s.new_tag('a',attrs={'class':'home-featured-card','href':p.get('link') or f"Pages/projects.html#{p.get('slug','')}"});
             if str(p.get('link','')).startswith(('http://','https://')): a['target']='_blank'; a['rel']='noopener noreferrer'
-            im=s.new_tag('img',attrs={'alt':'','aria-hidden':'true','class':'projects-card-logo-image','decoding':'async','draggable':'false','loading':'lazy','src':asset_ref(p.get('logo',''), '')}); a.append(im)
+            if p.get('logo'): im=s.new_tag('img',attrs={'alt':'','aria-hidden':'true','class':'projects-card-logo-image','decoding':'async','draggable':'false','loading':'lazy','src':asset_ref(p.get('logo',''), '')}); a.append(im)
             c=s.new_tag('span',attrs={'class':'home-featured-card-content'}); st=s.new_tag('strong'); st.string=p.get('title',''); c.append(st); ds=s.new_tag('span'); ds.string=p.get('summary',''); c.append(ds); lk=s.new_tag('span',attrs={'class':'home-card-link'}); lk.append('View project '); ar=s.new_tag('span',attrs={'aria-hidden':'true'}); ar.string='→'; lk.append(ar); c.append(lk); a.append(c); fc.append(a)
+    latest=s.select_one('.home-latest-article')
+    if latest:
+        if articles: latest.attrs.pop('hidden',None)
+        else: latest['hidden']=''
     if articles:
         ordered=[a for _c,its in group_articles(articles, category_order(pages)) for a in its]; a=next((x for x in ordered if x.get('featured') is True), ordered[0]); el=s.select_one('#latest-article-title'); el.string=h.get('latest_heading') or a.get('title',''); intro=s.select_one('.home-latest-copy > p:nth-of-type(2)'); intro.string=h.get('latest_intro') or a.get('subtitle') or a.get('teaser',''); book=s.select_one('.home-latest-book'); book['href']=f"Pages/articles/{a.get('slug','')}.html"; book.attrs.pop('data-book-id',None); book['aria-label']=f"Open {a.get('title','')}"; cover=book.select_one('.article-book-cover'); cover.clear()
         if a.get('cover_image'):
-            cover.append(s.new_tag('img',attrs={'class':'article-book-image','src':asset_ref(a.get('cover_image'), 'Pages'),'alt':a.get('title',''),'loading':'lazy'}))
+            cover.append(s.new_tag('img',attrs={'class':'article-book-image','src':asset_ref(a.get('cover_image'), ''),'alt':a.get('title',''),'loading':'lazy'}))
         else:
             kk=s.new_tag('span',attrs={'class':'article-book-kicker'}); kk.string='Adrian Headley'; cover.append(kk); rr=s.new_tag('span',attrs={'class':'article-book-rule','aria-hidden':'true'}); cover.append(rr); tt=s.new_tag('span',attrs={'class':'article-book-title'}); tt.string=a.get('title',''); cover.append(tt); sst=s.new_tag('span',attrs={'class':'article-book-subtitle'}); sst.string=a.get('subtitle',''); cover.append(sst)
     if s.select_one('.home-summary-inner > p'): s.select_one('.home-summary-inner > p').string=h.get('linkedin_text','')
@@ -364,16 +367,31 @@ def main():
     # projects
     fp=ROOT/'Pages/projects.html'; s=BeautifulSoup(fp.read_text(encoding='utf-8'),'html.parser'); pinfo=pages.get('projects',{}); s.select_one('#main-projects .section-header h1').string=pinfo.get('heading','Projects'); s.select_one('#main-projects .section-header p').string=pinfo.get('intro',''); grid=s.select_one('.projects-feature-grid'); grid.clear()
     for p in projects:
-        art=s.new_tag('article',attrs={'class':'business-card projects-card projects-card-case-study','data-project-case-study':p.get('slug',''),'id':p.get('slug',''),'role':'button','tabindex':'0','aria-label':f"Open {p.get('title','')} project case study"});
-        if p.get('logo'): art.append(s.new_tag('img',attrs={'alt':f"{p.get('title','')} logo",'class':'projects-card-logo-image','decoding':'async','draggable':'false','src':asset_ref(p.get('logo'), 'Pages')}))
-        h2=s.new_tag('h2',attrs={'class':'projects-card-title'}); h2.string=p.get('title',''); art.append(h2); pp=s.new_tag('p'); pp.string=p.get('summary',''); art.append(pp); ul=s.new_tag('ul',attrs={'class':'business-points'}); [ul.append(s.new_tag('li')) for _ in []]
-        for q in p.get('points',[]): li=s.new_tag('li'); li.string=q; ul.append(li)
-        art.append(ul); hint=s.new_tag('span',attrs={'aria-hidden':'true','class':'project-card-hint'}); hint.string='View case study →'; art.append(hint); act=s.new_tag('div',attrs={'class':'business-actions business-actions-centered'});
+        art=s.new_tag('article',attrs={'class':'project-row','id':p['slug']})
+        if p.get('logo'):
+            art.append(s.new_tag('img',attrs={'alt':'','class':'project-mark','src':asset_ref(p['logo'],'Pages')}))
+        copy=s.new_tag('div',attrs={'class':'project-copy'})
+        for tag,key in [('h2','title'),('p','summary')]:
+            if p.get(key):
+                node=s.new_tag(tag)
+                node.string=p[key]
+                copy.append(node)
+        if p.get('points'):
+            points=s.new_tag('ul')
+            for text in p['points']:
+                item=s.new_tag('li')
+                item.string=text
+                points.append(item)
+            copy.append(points)
         if p.get('link'):
-            a=s.new_tag('a',attrs={'class':'btn primary-btn project-live-link','href':p['link']});
-            if str(p['link']).startswith(('http://','https://')): a['target']='_blank'; a['rel']='noopener noreferrer'
-            a.string=p.get('link_label') or f"Visit {p.get('title','')}"; act.append(a)
-        art.append(act); grid.append(art)
+            link=s.new_tag('a',attrs={'class':'btn primary-btn project-live-link','href':p['link']})
+            if p['link'].startswith(('http://','https://')):
+                link['target']='_blank'
+                link['rel']='noopener noreferrer'
+            link.string=p.get('link_label') or f"Visit {p.get('title','')}"
+            copy.append(link)
+        art.append(copy)
+        grid.append(art)
     fp.write_text('<!DOCTYPE html>\n'+re.sub(r'^(?:<!DOCTYPE html>\s*)+','',str(s),flags=re.I),encoding='utf-8')
     # professional
     fp=ROOT/'Pages/professional.html'; s=BeautifulSoup(fp.read_text(encoding='utf-8'),'html.parser'); pinfo=pages.get('professional',{}); s.select_one('#main-professional .section-header h1').string=pinfo.get('heading','Career & experience'); s.select_one('#main-professional .section-header p').string=pinfo.get('intro',''); tl=s.select_one('#career-timeline'); tl.clear()
@@ -451,8 +469,8 @@ def main():
         main=page.find('main'); main.clear()
         sec=page.new_tag('section',attrs={'class':'section article-detail-page'})
 
-        # Place navigation outside the padded section so it can sit exactly at
-        # the viewport edge, independent of the article content width.
+        progress=page.new_tag('progress',attrs={'class':'reading-progress','max':'100','value':'0','aria-label':'Reading progress'})
+        page.select_one('.site-header').append(progress)
         utility=page.new_tag('div',attrs={'class':'article-detail-utility article-detail-utility-edge'})
         back=page.new_tag('a',attrs={'class':'article-detail-back','href':'../articles.html','aria-label':'Back to articles'})
         back.append(page.new_tag('span',attrs={'aria-hidden':'true','class':'article-back-arrow'}))
@@ -485,7 +503,15 @@ def main():
         if a.get('date'):
             meta_block=page.new_tag('div',attrs={'class':'article-meta-block'})
             label=page.new_tag('span',attrs={'class':'article-meta-label'}); label.string='Published'; meta_block.append(label)
-            date=page.new_tag('time',attrs={'class':'article-meta-value'}); date.string=str(a.get('date')); meta_block.append(date)
+            date=page.new_tag('time',attrs={'class':'article-meta-value'}); date.string=str(a.get('date'))
+            from datetime import date as calendar_date
+            try:
+                day=calendar_date.fromisoformat(str(a['date']))
+                date['datetime']=day.isoformat()
+                date.string=f"{day.day} {day:%B %Y}"
+            except ValueError:
+                pass
+            meta_block.append(date)
             rail.append(meta_block)
         meta_block=page.new_tag('div',attrs={'class':'article-meta-block'})
         label=page.new_tag('span',attrs={'class':'article-meta-label'}); label.string='Reading time'; meta_block.append(label)
