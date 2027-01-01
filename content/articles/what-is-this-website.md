@@ -9,7 +9,8 @@ position: 2
 published: true
 featured: false
 teaser: A short introduction
-seo_description: A short introduction
+seo_description: Explore Adrian Headley’s portfolio, from IT and business operations to law studies, independent web projects and articles. Learn how to navigate the site.
+seo_title: 'About this portfolio: IT, business, law and projects'
 ---
 
 ## About this website

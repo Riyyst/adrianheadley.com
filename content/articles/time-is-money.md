@@ -11,7 +11,9 @@ position: 1
 published: true
 featured: true
 teaser: Every Second Your Site Wastes Costs You Sales
-seo_description: Every Second Your Site Wastes Costs You Sales
+seo_description: What does a slow website cost an online shop? Explore research on mobile page speed, conversion rates and order values, from product pages to checkout.
+seo_title: How slow websites affect sales and conversion rates
+image_alt: A hand holding an alarm clock as banknotes scatter across a pink background
 ---
 
 ## The measurable cost of speed

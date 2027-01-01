@@ -3224,3 +3224,9 @@ body.business-page:not(.dark-theme):not(.high-contrast) {
   .article-actions { gap:8px }
   .article-actions :is(a,button) { width:44px; height:44px }
 }
+
+.articles-library .articles-heading { margin-inline:auto; width:100%; }
+@media (max-width: 800px) {
+  .articles-library .article-book-title { font-size:1.3rem; }
+  .articles-library .article-book-cover { padding:1.2rem 1rem; }
+}

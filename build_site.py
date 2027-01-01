@@ -52,7 +52,10 @@ def load_articles():
         parts=text.split('---',2)
         if len(parts)!=3: continue
         meta=yaml.safe_load(parts[1]) or {}; meta['body']=parts[2].strip()
-        meta.setdefault('slug',p.stem); out.append(meta)
+        if meta.get('date'):
+            meta['date']=str(meta['date'])
+        meta['slug']=re.sub(r'\s+', '-', (meta.get('slug') or p.stem).strip())
+        out.append(meta)
     out=[x for x in out if x.get('published',False) is True]
     out.sort(key=lambda x:(int(x.get('position',999)),str(x.get('title',''))))
     return out
@@ -142,6 +145,8 @@ def set_article_preview(page, article, url):
     image=urljoin(origin, quote(public_url(cover or 'Assets/ah-icon.png'), safe="/:%?=&+;,@!$'()*~"))
     title=article.get('title','')
     alt=title if cover else 'Adrian Headley logo'
+    if cover and cover==article.get('article_image'):
+        alt=article.get('image_alt') or title
     # Replace the index page's portrait and its dimensions, which vary by upload.
     for tag in page.select('meta[property^="og:image"],meta[name^="twitter:image"]'):
         tag.decompose()
@@ -180,7 +185,8 @@ def set_article_preview(page, article, url):
             if node.get('@type')=='Person':
                 node.pop('image', None)
         entry={'@type':'Article','@id':url+'#article','url':url,'headline':title,
-               'alternativeHeadline':article.get('subtitle') or '', 'description':blurb,
+               'alternativeHeadline':article.get('subtitle') or '', 'description':article.get('seo_description') or blurb,
+               'mainEntityOfPage':url, 'publisher':{'@id':origin+'#person'},
                'image':image,'articleSection':article.get('category','Article'),
                'author':{'@id':origin+'#person'},'inLanguage':'en-GB'}
         if article.get('date'):
@@ -339,6 +345,37 @@ def apply_page_extras(pages, site):
     if site.get('cv_pdf') and not cv.get('pdf_path') and s.find('iframe'): s.find('iframe')['src']=asset_ref(site['cv_pdf'],'Pages')
     save(fp,s)
 
+def article_url(article):
+    return 'https://www.adrianheadley.com/Pages/articles/'+article['slug']+'.html'
+
+
+def sync_article_sitemap(articles):
+    import xml.etree.ElementTree as ET
+    ns='http://www.sitemaps.org/schemas/sitemap/0.9'
+    images='http://www.google.com/schemas/sitemap-image/1.1'
+    ET.register_namespace('',ns)
+    ET.register_namespace('image',images)
+    tree=ET.parse(ROOT/'sitemap.xml')
+    root=tree.getroot()
+    for item in list(root):
+        path=item.findtext('{'+ns+'}loc','')
+        if '/Pages/articles/' in path:
+            root.remove(item)
+        elif path.endswith('/Pages/articles.html'):
+            for child in list(item):
+                if child.tag!='{'+ns+'}loc':
+                    item.remove(child)
+    for a in articles:
+        node=ET.SubElement(root,'{'+ns+'}url')
+        ET.SubElement(node,'{'+ns+'}loc').text=article_url(a)
+        image=a.get('article_image') or article_cover(a)
+        if image:
+            ref=ET.SubElement(node,'{'+images+'}image')
+            ET.SubElement(ref,'{'+images+'}loc').text=urljoin('https://www.adrianheadley.com/',quote(public_url(image),safe='/:?=&%+'))
+    ET.indent(tree)
+    tree.write(ROOT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+
+
 def main():
     articles=load_articles(); projects=load_folder('projects'); career=load_folder('career'); badges=load_folder('badges')
     pages={p.stem:load_yaml(p) for p in (CONTENT/'pages').glob('*.yml')}
@@ -417,15 +454,55 @@ def main():
         if articles: latest.attrs.pop('hidden',None)
         else: latest['hidden']=''
     if articles:
-        ordered=[a for _c,its in group_articles(articles, category_order(pages)) for a in its]; a=next((x for x in ordered if x.get('featured') is True), ordered[0]); el=s.select_one('#latest-article-title'); el.string=h.get('latest_heading') or a.get('title',''); intro=s.select_one('.home-latest-copy > p:nth-of-type(2)'); intro.string=h.get('latest_intro') or a.get('subtitle') or a.get('teaser',''); book=s.select_one('.home-latest-book'); book['href']=f"Pages/articles/{a.get('slug','')}.html"; book.attrs.pop('data-book-id',None); book['aria-label']=f"Open {a.get('title','')}"; cover=book.select_one('.article-book-cover'); cover.clear()
+        ordered=[item for _,items in group_articles(articles, category_order(pages)) for item in items]
+        a=next((item for item in ordered if item.get('featured') is True), ordered[0])
+        title=a['title'].strip()
+        latest.select_one('#latest-article-title').string=title
+        intro=latest.select_one('.home-latest-copy > p:not(.eyebrow)')
+        subtitle=(a.get('subtitle') or '').strip()
+        blurb=(a.get('share_blurb') or '').strip() or (a.get('teaser') or '').strip()
+        parts=[]
+        seen=set()
+        for value in (subtitle,blurb):
+            key=value.rstrip('.!?…').casefold()
+            if key and key not in seen:
+                parts.append(value)
+                seen.add(key)
+        if len(parts)>1 and parts[0][-1] not in '.!?…':
+            parts[0]+='.'
+        intro.string=' '.join(parts)
+        if parts:
+            intro.attrs.pop('hidden',None)
+        else:
+            intro['hidden']=''
+        book=latest.select_one('.home-latest-book')
+        book['href']=f"Pages/articles/{a['slug']}.html"
+        book.attrs.pop('data-book-id',None)
+        book['aria-label']=f"Open {title}"
+        cover=book.select_one('.article-book-cover')
+        cover.clear()
         render_book_cover(s, cover, a)
     if s.select_one('.home-summary-inner > p'): s.select_one('.home-summary-inner > p').string=h.get('linkedin_text','')
     fp.write_text('<!DOCTYPE html>\n'+re.sub(r'^(?:<!DOCTYPE html>\s*)+','',str(s),flags=re.I),encoding='utf-8')
     # articles index
-    fp=ROOT/'Pages/articles.html'; s=BeautifulSoup(fp.read_text(encoding='utf-8'),'html.parser'); ap=pages.get('articles',{}); s.select_one('.articles-heading p').string=ap.get('intro') or 'Browse the latest articles. Open any cover to read the full article.'
-    if ap.get('heading') and s.select_one('.articles-heading h1'): s.select_one('.articles-heading h1').string=ap['heading']
+    fp=ROOT/'Pages/articles.html'; s=BeautifulSoup(fp.read_text(encoding='utf-8'),'html.parser'); ap=pages.get('article-categories',{}); s.select_one('.articles-heading p').string=ap.get('page_intro') or 'Browse the latest articles. Open any cover to read the full article.'
+    if ap.get('page_heading') and s.select_one('.articles-heading h1'): s.select_one('.articles-heading h1').string=ap['page_heading']
     if ap.get('page_title') and s.find('title'): s.find('title').string=ap['page_title'];
-    for meta in s.find_all('meta', attrs={'name':'description'}): meta['content']='Read articles by Adrian Headley on business, technology, website performance, projects and professional interests.'
+    description='Read Adrian Headley’s articles on UK politics, online safety, business and technology, including social media age checks and the impact of website speed on sales.'
+    for meta in s.select('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]'):
+        meta['content']=description
+    for node in s.select('script[type="application/ld+json"]'):
+        schema=json.loads(node.string)
+        graph=schema.get('@graph',[])
+        if not any(x.get('@type')=='CollectionPage' for x in graph):
+            continue
+        items=[a for _,group in group_articles(articles,category_order(pages)) for a in group]
+        schema['@graph']=[x for x in graph if x.get('@type') in ('WebSite','Person')]
+        schema['@graph'].append({'@type':'CollectionPage','url':'https://www.adrianheadley.com/Pages/articles.html',
+            'name':s.title.get_text(),'description':description,'mainEntity':{'@type':'ItemList',
+            'itemListElement':[{'@type':'ListItem','position':i,'name':a['title'],
+            'url':article_url(a)} for i,a in enumerate(items,1)]}})
+        node.string=json.dumps(schema,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     wrap=s.select_one('.article-categories'); wrap.clear(); cats={}
     for cat,items in group_articles(articles, category_order(pages)):
         sec=s.new_tag('section',attrs={'class':'article-category-section','aria-labelledby':f"cat-{slugify(cat)}"}); h2=s.new_tag('h2',attrs={'class':'article-category-title','id':f"cat-{slugify(cat)}"}); h2.string=cat; sec.append(h2); lib=s.new_tag('div',attrs={'class':'book-library','aria-label':cat})
@@ -626,7 +703,7 @@ def main():
         if image_value:
             visual=page.new_tag('aside',attrs={'class':'article-detail-visual','aria-label':'Article image'})
             figure=page.new_tag('figure',attrs={'class':'article-detail-hero'})
-            img=page.new_tag('img',attrs={'src':asset_ref(image_value, 'Pages/articles'),'alt':a.get('title',''),'loading':'eager'})
+            img=page.new_tag('img',attrs={'src':asset_ref(image_value, 'Pages/articles'),'alt':a.get('image_alt') or a.get('title',''),'loading':'eager'})
             figure.append(img); visual.append(figure)
             layout.append(visual)
         else:
@@ -636,7 +713,7 @@ def main():
         main.append(sec)
         old=page.select_one('.article-reader-backdrop')
         if old: old.decompose()
-        if page.find('title'): page.find('title').string=f"{a.get('title','')} | Adrian Headley"
+        if page.find('title'): page.find('title').string=f"{a.get('seo_title') or a.get('title','')} | Adrian Headley"
         desc=page.find('meta',attrs={'name':'description'})
         if desc: desc['content']=a.get('seo_description') or a.get('subtitle') or ''
         canon=page.find('link',attrs={'rel':'canonical'})
@@ -654,5 +731,6 @@ def main():
     # editable images, links, buttons, footer and brand logo (runs last, adjusts finished pages)
     import page_extras
     page_extras.apply(ROOT, pages, asset_ref)
+    sync_article_sitemap(articles)
 
 if __name__=='__main__': main()

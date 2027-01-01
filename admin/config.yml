@@ -36,9 +36,11 @@ collections:
       - { label: Publication date, name: date, widget: string, required: false }
       - { label: Position in category, name: position, widget: number, value_type: int, default: 1, hint: "1 = first within its category. Lower numbers appear first." }
       - { label: Published, name: published, widget: boolean, default: false }
-      - { label: Featured article, name: featured, widget: boolean, default: false }
+      - { label: Featured article, name: featured, widget: boolean, default: false, hint: "Feature one published article on the homepage. If several are selected, the first in article list order appears. If none are selected, the first published article appears." }
       - { label: Teaser, name: teaser, widget: text, required: false }
-      - { label: Sharing blurb, name: share_blurb, widget: text, required: false, hint: "Short description for social previews. The headline already includes the title and subtitle. If blank, the teaser or SEO description is used." }
+      - { label: Sharing blurb, name: share_blurb, widget: text, required: false, hint: "Short description for social previews and the featured article on the homepage. The headline already includes the title and subtitle. If blank, the teaser or SEO description is used." }
+      - { label: SEO title, name: seo_title, widget: string, required: false, hint: "Optional search title. The site adds your name automatically." }
+      - { label: Image description, name: image_alt, widget: string, required: false, hint: "Describe the main article image for screen readers." }
       - { label: SEO description, name: seo_description, widget: text, required: false }
       - { label: Article, name: body, hint: "Insert images between paragraphs using the image control, or use Markdown in raw mode. Add a short description for screen readers.", widget: richtext, modes: [rich_text, raw], buttons: [bold, italic, strikethrough, link, heading-two, heading-three, heading-four, quote, bulleted-list, numbered-list], editor_components: [image, code-block] }
 
@@ -126,8 +128,6 @@ collections:
           - { label: Hero supporting text, name: hero_supporting_text, widget: string }
           - { label: Featured work heading, name: featured_heading, widget: string }
           - { label: Featured work intro, name: featured_intro, widget: text }
-          - { label: Latest article heading, name: latest_heading, widget: string }
-          - { label: Latest article intro, name: latest_intro, widget: text }
           - { label: LinkedIn section text, name: linkedin_text, widget: text }
           - { label: Hero image, name: hero_image, widget: image, required: false, choose_url: true }
           - { label: Hero image alt, name: hero_image_alt, widget: string, required: false }
