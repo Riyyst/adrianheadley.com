@@ -5,17 +5,19 @@ subtitle: Every Second Your Site Wastes Costs You Sales
 category: Business Articles
 cover_image: /Assets/Media/Images/Uploads/time-is-money.png
 article_image: /Assets/Media/Images/Uploads/time-is-money.png
-share_blurb: A tenth of a second can make a difference at checkout. See what 30 million mobile sessions reveal about slow pages and lost sales.
-date: '2026-09-30'
+date: 2026-09-30
 position: 1
 published: true
-featured: true
+featured: false
 teaser: Every Second Your Site Wastes Costs You Sales
-seo_description: What does a slow website cost an online shop? Explore research on mobile page speed, conversion rates and order values, from product pages to checkout.
+share_blurb: A tenth of a second can make a difference at checkout. See what 30
+  million mobile sessions reveal about slow pages and lost sales.
 seo_title: How slow websites affect sales and conversion rates
 image_alt: A hand holding an alarm clock as banknotes scatter across a pink background
+seo_description: What does a slow website cost an online shop? Explore research
+  on mobile page speed, conversion rates and order values, from product pages to
+  checkout.
 ---
-
 ## The measurable cost of speed
 
 You have probably heard the phrase ‘time is money’, but in e-commerce it's not just a saying, it is a measurable reality backed by data from major research programmes.
