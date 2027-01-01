@@ -8,14 +8,19 @@ article_image: /Assets/Media/Images/Uploads/social-media.png
 date: 2027-01-01
 position: 1
 published: true
-featured: false
-teaser: Dive in and see how the UK's under-16s social media ban would actually be enforced. What the rules cover, how the age checks will work, and the workarounds that could undermine the ban.
-share_blurb: Dive in and see how the UK's under-16s social media ban would actually be enforced. What the rules cover, how the age checks will work, and the workarounds that could undermine the ban.
-seo_description: How would the UK enforce a social media ban for under-16s? Explore which platforms are covered, how age checks work and where enforcement could fall short.
-seo_title: 'UK under-16s social media ban: age checks and enforcement'
+featured: true
+teaser: Dive in and see how the UK's under-16s social media ban would actually
+  be enforced. What the rules cover, how the age checks will work, and the
+  workarounds that could undermine the ban.
+share_blurb: Dive in and see how the UK's under-16s social media ban would
+  actually be enforced. What the rules cover, how the age checks will work, and
+  the workarounds that could undermine the ban.
+seo_title: "UK under-16s social media ban: age checks and enforcement"
 image_alt: Social media apps and notification badges on a smartphone screen
+seo_description: How would the UK enforce a social media ban for under 16s?
+  Explore which platforms are covered, how age checks work and where enforcement
+  could fall short.
 ---
-
 From the 26th of May 2027, children under 16 in the UK will no longer be able to open or keep accounts on some of the internet’s most familiar and widely used services.
 
 The government confirmed the change in a press release titled ‘[Childhood first](https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027)’, stating that in-scope platforms will be required to use “highly effective” age checks to prevent under-16s from accessing their services. Ofcom has set out how it expects those checks to operate in an article called ‘[Raising the age for children to access social media’](https://www.ofcom.org.uk/online-safety/protecting-children/raising-the-age-for-children-to-access-social-media-ofcom-sets-out-practical-industry-guidance-on-age-checks-at-16), and the answers reveal a policy that is technically ambitious, socially significant and far from straightforward.
@@ -42,13 +47,10 @@ The current system mostly relies on self-declaration. When signing up for an acc
 
 Ofcom has identified four methods capable of being “highly effective” at determining whether someone is 16 or over in its guidance, ‘[How age checks at age 16 can work to underpin UK’s social media ban](https://www.ofcom.org.uk/online-safety/protecting-children/how-age-checks-at-age-16-can-work-to-underpin-uks-social-media-ban)’:
 
-- **Photo ID matching**, such as a passport or driving licence.
-
-- **Digital ID services**, using a certified digital identity.
-
-- **Banking-based checks**, confirming age through financial information.
-
-- **Facial age estimation**, analysing facial features to estimate age.
+* **Photo ID matching**, such as a passport or driving licence.
+* **Digital ID services**, using a certified digital identity.
+* **Banking-based checks**, confirming age through financial information.
+* **Facial age estimation**, analysing facial features to estimate age.
 
 Ofcom has also made clear that self-declaration, verified parental consent, and age inference cannot be effective for this purpose, which is a significant shift. It will move the burden from the child, who could type any date, to the platform, which must now actively establish age.
 
@@ -74,7 +76,7 @@ Any discussion of sudden restrictions must account for how children arrive on th
 
 In 2026, the University of California published an article titled [Parental reliance on digital devices to calm youngsters is linked to behaviour problems](https://news.uci.edu/2026/04/23/parental-reliance-on-digital-devices-to-calm-youngsters-is-linked-to-behavior-problems/)' In the study, most parents reported rarely using devices to calm infants, but by toddlerhood all parents in the study acknowledged doing so at least some days each week.
 
-An earlier study of 422 parents and children aged three to five, published in [*JAMA Pediatrics*](https://www.michiganmedicine.org/health-lab/frequently-using-digital-devices-soothe-young-children-may-backfire), found that frequent use of devices to soothe an upset child was associated with increased emotional dysregulation over six months, particularly among boys.
+An earlier study of 422 parents and children aged three to five, published in *[JAMA Pediatrics](https://www.michiganmedicine.org/health-lab/frequently-using-digital-devices-soothe-young-children-may-backfire)*, found that frequent use of devices to soothe an upset child was associated with increased emotional dysregulation over six months, particularly among boys.
 
 These findings describe associations, not causation. A child who is harder to soothe may prompt more device use in the first place. But the pattern just mentioned matters for the ban for a simple reason. If screens already regulate daily life, removing a familiar outlet without any alternative may increase friction rather than reduce it.
 
