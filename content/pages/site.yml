@@ -1,5 +1,5 @@
 greetings:
-  new_year: true
+  new_year: false
   easter: false
   halloween: false
   christmas: false
