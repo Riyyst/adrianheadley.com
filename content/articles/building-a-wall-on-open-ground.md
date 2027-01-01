@@ -7,7 +7,7 @@ cover_image: /Assets/Media/Images/Uploads/social-media.png
 article_image: /Assets/Media/Images/Uploads/social-media.png
 date: 2027-01-01
 position: 1
-published: false
+published: true
 featured: false
 teaser: Dive in and see how the UK's under 16s social media ban would actually
   be enforced. What the rules cover, how the age checks will work, and the
