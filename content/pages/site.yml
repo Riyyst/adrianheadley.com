@@ -1,6 +1,6 @@
 announcements: []
 greetings:
-  new_year: false
+  new_year: true
   easter: false
   halloween: false
   christmas: false
