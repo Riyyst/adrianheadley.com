@@ -4,6 +4,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Tag
 import yaml
 import mistune
+from urllib.parse import urlencode, quote, urljoin
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / 'content'
@@ -114,6 +115,79 @@ def inject_assets(soup, rel):
     if not head.find('script',src=rel+'Assets/content-data.js'): head.append(soup.new_tag('script',src=rel+'Assets/content-data.js'))
 
 def root_prefix(fp): return '' if fp.parent==ROOT else '../'
+
+def render_book_cover(page, cover, article):
+    """Book jackets use text only, independently of the article and social images."""
+    for kind, text in [('kicker','Adrian Headley'), ('rule',''),
+                       ('title',article.get('title')), ('subtitle',article.get('subtitle'))]:
+        span=page.new_tag('span',attrs={'class':'article-book-'+kind})
+        if kind=='rule':
+            span['aria-hidden']='true'
+        else:
+            span.string=text or ''
+        cover.append(span)
+
+
+def article_cover(article):
+    return (article.get('cover_image') or '').strip() or (article.get('article_image') or '').strip()
+
+
+def share_headline(article):
+    return ' | '.join(v.strip() for v in (article.get('title'),article.get('subtitle')) if v and v.strip())
+
+
+def set_article_preview(page, article, url):
+    origin='https://www.adrianheadley.com/'
+    cover=article_cover(article)
+    image=urljoin(origin, quote(public_url(cover or 'Assets/ah-icon.png'), safe="/:%?=&+;,@!$'()*~"))
+    title=article.get('title','')
+    alt=title if cover else 'Adrian Headley logo'
+    # Replace the index page's portrait and its dimensions, which vary by upload.
+    for tag in page.select('meta[property^="og:image"],meta[name^="twitter:image"]'):
+        tag.decompose()
+    tags={'og:type':'article','og:image':image,'og:image:alt':alt,
+          'twitter:card':'summary_large_image' if cover else 'summary',
+          'twitter:image':image,'twitter:image:alt':alt}
+    blurb=article.get('share_blurb') or article.get('teaser') or article.get('seo_description') or ''
+    for prefix in ('og:', 'twitter:'):
+        tags[prefix+'title']=share_headline(article)
+        tags[prefix+'description']=blurb
+    tags['og:url']=url
+    if cover.startswith('/Assets/') and cover.lower().endswith('.png'):
+        path=ROOT/cover.lstrip('/')
+        if path.is_file() and ROOT in path.resolve().parents:
+            with path.open('rb') as fh:
+                header=fh.read(24)
+            if len(header)==24 and header.startswith(b'\x89PNG\r\n\x1a\n'):
+                tags.update({'og:image:type':'image/png','og:image:width':str(int.from_bytes(header[16:20],'big')),'og:image:height':str(int.from_bytes(header[20:24],'big'))})
+    if not cover:
+        tags.update({'og:image:type':'image/png','og:image:width':'256','og:image:height':'256'})
+    for key,value in tags.items():
+        attrs={'property' if key.startswith('og:') else 'name':key}
+        tag=page.find('meta',attrs=attrs)
+        if tag is None:
+            tag=page.new_tag('meta',attrs=attrs)
+            (page.find('meta',property='og:locale') or page.head.find('title')).insert_before(tag)
+        tag['content']=value
+
+    # Describe this article rather than the collection inherited from the index.
+    for script in page.select('script[type="application/ld+json"]'):
+        data=json.loads(script.string)
+        if not any(node.get('@type')=='CollectionPage' for node in data.get('@graph',[])):
+            continue
+        nodes=[node for node in data['@graph'] if node.get('@type') in ('WebSite','Person')]
+        for node in nodes:
+            if node.get('@type')=='Person':
+                node.pop('image', None)
+        entry={'@type':'Article','@id':url+'#article','url':url,'headline':title,
+               'alternativeHeadline':article.get('subtitle') or '', 'description':blurb,
+               'image':image,'articleSection':article.get('category','Article'),
+               'author':{'@id':origin+'#person'},'inLanguage':'en-GB'}
+        if article.get('date'):
+            entry['datePublished']=str(article['date'])
+        data['@graph']=nodes+[entry]
+        script.string=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+
 
 def fix_article_template():
     """Load the Articles index as a template and correctly rewrite relative paths
@@ -269,6 +343,11 @@ def main():
     articles=load_articles(); projects=load_folder('projects'); career=load_folder('career'); badges=load_folder('badges')
     pages={p.stem:load_yaml(p) for p in (CONTENT/'pages').glob('*.yml')}
     site=pages.get('site',{})
+    # YAML may parse unquoted calendar dates as Python date objects.
+    for banner in site.get('announcements') or []:
+        for field in ('start', 'end'):
+            if banner.get(field):
+                banner[field] = str(banner[field])[:10]
     # Managed data JS
     search=[]
     static_pages=[('Home','index.html'),('Career','Pages/professional.html'),('Business','Pages/business.html'),('Projects','Pages/projects.html'),('Articles','Pages/articles.html'),('Contact','Pages/contact.html'),('Privacy','Pages/privacy.html'),('Security & Trust','Pages/security.html'),('Terms of Use','Pages/terms.html')]
@@ -339,10 +418,7 @@ def main():
         else: latest['hidden']=''
     if articles:
         ordered=[a for _c,its in group_articles(articles, category_order(pages)) for a in its]; a=next((x for x in ordered if x.get('featured') is True), ordered[0]); el=s.select_one('#latest-article-title'); el.string=h.get('latest_heading') or a.get('title',''); intro=s.select_one('.home-latest-copy > p:nth-of-type(2)'); intro.string=h.get('latest_intro') or a.get('subtitle') or a.get('teaser',''); book=s.select_one('.home-latest-book'); book['href']=f"Pages/articles/{a.get('slug','')}.html"; book.attrs.pop('data-book-id',None); book['aria-label']=f"Open {a.get('title','')}"; cover=book.select_one('.article-book-cover'); cover.clear()
-        if a.get('cover_image'):
-            cover.append(s.new_tag('img',attrs={'class':'article-book-image','src':asset_ref(a.get('cover_image'), ''),'alt':a.get('title',''),'loading':'lazy'}))
-        else:
-            kk=s.new_tag('span',attrs={'class':'article-book-kicker'}); kk.string='Adrian Headley'; cover.append(kk); rr=s.new_tag('span',attrs={'class':'article-book-rule','aria-hidden':'true'}); cover.append(rr); tt=s.new_tag('span',attrs={'class':'article-book-title'}); tt.string=a.get('title',''); cover.append(tt); sst=s.new_tag('span',attrs={'class':'article-book-subtitle'}); sst.string=a.get('subtitle',''); cover.append(sst)
+        render_book_cover(s, cover, a)
     if s.select_one('.home-summary-inner > p'): s.select_one('.home-summary-inner > p').string=h.get('linkedin_text','')
     fp.write_text('<!DOCTYPE html>\n'+re.sub(r'^(?:<!DOCTYPE html>\s*)+','',str(s),flags=re.I),encoding='utf-8')
     # articles index
@@ -355,10 +431,7 @@ def main():
         sec=s.new_tag('section',attrs={'class':'article-category-section','aria-labelledby':f"cat-{slugify(cat)}"}); h2=s.new_tag('h2',attrs={'class':'article-category-title','id':f"cat-{slugify(cat)}"}); h2.string=cat; sec.append(h2); lib=s.new_tag('div',attrs={'class':'book-library','aria-label':cat})
         for a in items:
             link=s.new_tag('a',attrs={'class':'article-book','href':f"articles/{a.get('slug','')}.html"}); cover=s.new_tag('span',attrs={'class':'article-book-cover'});
-            if a.get('cover_image'):
-                cover.append(s.new_tag('img',attrs={'class':'article-book-image','src':asset_ref(a.get('cover_image'), 'Pages'),'alt':a.get('title',''),'loading':'lazy'}))
-            else:
-                k=s.new_tag('span',attrs={'class':'article-book-kicker'}); k.string='Adrian Headley'; cover.append(k); r=s.new_tag('span',attrs={'class':'article-book-rule','aria-hidden':'true'}); cover.append(r); t=s.new_tag('span',attrs={'class':'article-book-title'}); t.string=a.get('title',''); cover.append(t); st=s.new_tag('span',attrs={'class':'article-book-subtitle'}); st.string=a.get('subtitle',''); cover.append(st)
+            render_book_cover(s, cover, a)
             link.append(cover); lib.append(link)
         sec.append(lib); wrap.append(sec)
     old=s.select_one('.article-reader-backdrop');
@@ -517,16 +590,36 @@ def main():
         label=page.new_tag('span',attrs={'class':'article-meta-label'}); label.string='Reading time'; meta_block.append(label)
         rt=page.new_tag('span',attrs={'class':'article-meta-value'}); rt.string=f'{minutes} min read'; meta_block.append(rt)
         rail.append(meta_block)
-        share=page.new_tag('button',attrs={'type':'button','class':'article-share-button','data-share-url':f"https://www.adrianheadley.com/Pages/articles/{a.get('slug','')}.html",'data-share-title':a.get('title',''),'aria-label':f"Share {a.get('title','')}"})
-        svg=page.new_tag('svg',attrs={'viewBox':'0 0 24 24','aria-hidden':'true','focusable':'false'})
-        path1=page.new_tag('path',attrs={'d':'M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5'})
-        path2=page.new_tag('path',attrs={'d':'M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13'})
-        svg.append(path1); svg.append(path2); share.append(svg)
-        span=page.new_tag('span'); span.string='Share'; share.append(span); rail.append(share)
+        url=f"https://www.adrianheadley.com/Pages/articles/{a['slug']}.html"
+        share=page.new_tag('div',attrs={'class':'article-sharing','role':'group','aria-labelledby':'share-label'})
+        label=page.new_tag('span',attrs={'class':'article-meta-label','id':'share-label'})
+        label.string='Share'
+        share.append(label)
+        actions=page.new_tag('div',attrs={'class':'article-actions'})
+        for name,href,path in [
+            ('Share on LinkedIn','https://www.linkedin.com/sharing/share-offsite/?'+urlencode({'url':url}),
+             'M3 9h4v12H3z M5 2a2.2 2.2 0 1 0 0 4.4A2.2 2.2 0 1 0 5 2 M10 9h3.7v1.7c2.3-3.6 8.3-3 8.3 3.1V21h-4v-6.5c0-3.6-4-3.2-4 0V21h-4z'),
+            ('Share on Facebook','https://www.facebook.com/sharer/sharer.php?'+urlencode({'u':url}),
+             'M14 23V13h3.5l.6-4H14V6.6C14 5.4 14.6 5 16 5h2.3V1.3A24 24 0 0 0 15 1c-3.6 0-5.5 2-5.5 5.5V9H6v4h3.5v10z'),
+            ('Share on X','https://twitter.com/intent/tweet?'+urlencode({'url':url,'text':share_headline(a)}),
+             'M2 2h6l5.3 7.2L19.5 2H22l-7.6 8.7L22.7 22h-6L11 14.2 4.2 22H1.7l8.2-9.3z M5.5 3.8l12.1 16.4h1.6L7.1 3.8z'),
+            ('Copy link',None,'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8')
+        ]:
+            attrs={'href':href,'target':'_blank','rel':'noopener noreferrer'} if href else {'type':'button','data-copy-article':url}
+            action=page.new_tag('a' if href else 'button',attrs={**attrs,'aria-label':name,'title':name})
+            svg=page.new_tag('svg',attrs={'viewBox':'0 0 24 24','aria-hidden':'true'})
+            svg.append(page.new_tag('path',attrs={'d':path,'fill-rule':'evenodd'}))
+            action.append(svg)
+            actions.append(action)
+        share.append(actions)
+        share.append(page.new_tag('span',attrs={'role':'status'}))
+        rail.append(share)
         layout.append(rail)
 
         body=page.new_tag('article',attrs={'class':'article-detail-body'})
         frag=BeautifulSoup(render(body_md),'html.parser')
+        for img in frag.select('img[src]'):
+            img['src']=asset_ref(img['src'],'Pages/articles')
         for n in list(frag.contents): body.append(n)
         layout.append(body)
 
@@ -548,11 +641,9 @@ def main():
         if desc: desc['content']=a.get('seo_description') or a.get('subtitle') or ''
         canon=page.find('link',attrs={'rel':'canonical'})
         if canon: canon['href']=f"https://www.adrianheadley.com/Pages/articles/{a.get('slug','')}.html"
-        for attrs,val in [({'property':'og:title'},a.get('title','')),({'property':'og:description'},a.get('seo_description') or a.get('subtitle') or ''),({'property':'og:url'},f"https://www.adrianheadley.com/Pages/articles/{a.get('slug','')}.html"),({'name':'twitter:title'},a.get('title','')),({'name':'twitter:description'},a.get('seo_description') or a.get('subtitle') or '')]:
-            m=page.find('meta',attrs=attrs)
-            if m: m['content']=val
         # Remove accidental duplicate doctypes from repeated generations.
         import page_extras; page_extras.site_wide(page, pages.get('site',{}) or {}, asset_ref, 'Pages/articles')
+        set_article_preview(page,a,url)
         rendered=str(page)
         rendered=re.sub(r'^(?:<!DOCTYPE html>\s*)+','',rendered,flags=re.I)
         pagepath=outdir/f"{a.get('slug','')}.html"; pagepath.write_text('<!DOCTYPE html>\n'+rendered,encoding='utf-8')

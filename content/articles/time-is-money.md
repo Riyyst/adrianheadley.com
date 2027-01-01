@@ -3,7 +3,9 @@ slug: time-is-money
 title: Time Is Money
 subtitle: Every Second Your Site Wastes Costs You Sales
 category: Business Articles
-cover_image: ''
+cover_image: /Assets/Media/Images/Uploads/time-is-money.png
+article_image: /Assets/Media/Images/Uploads/time-is-money.png
+share_blurb: A tenth of a second can make a difference at checkout. See what 30 million mobile sessions reveal about slow pages and lost sales.
 date: '2026-09-30'
 position: 1
 published: true

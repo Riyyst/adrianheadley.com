@@ -2687,9 +2687,9 @@ body.dark-theme .article-reader-paper a{
 .article-detail-kicker{
   margin:0 0 13px;
   color:var(--accent);
-  font:800 .7rem/1.2 Inter,system-ui,sans-serif;
-  letter-spacing:.16em;
-  text-transform:uppercase;
+  font:600 1rem/1.55 system-ui,sans-serif;
+  padding-block:.08em;
+  text-transform:none;
 }
 .article-detail-header h1{
   max-width:1040px;
@@ -2738,9 +2738,9 @@ body.dark-theme .article-reader-paper a{
   display:block;
   margin-bottom:5px;
   color:var(--text-soft);
-  font:800 .64rem/1.2 Inter,system-ui,sans-serif;
-  letter-spacing:.1em;
-  text-transform:uppercase;
+  font:600 .9rem/1.55 system-ui,sans-serif;
+  padding-block:.08em;
+  text-transform:none;
 }
 .article-meta-value{
   display:block;
@@ -3172,7 +3172,7 @@ body.business-page:not(.dark-theme):not(.high-contrast) {
   background:currentColor; transform-origin:left center; transform:rotate(-45deg);
 }
 #main-articles .article-detail-header { padding:1rem 0 clamp(2.25rem,4vw,3.5rem) }
-#main-articles .article-detail-kicker { color:var(--accent); font-size:.78rem; letter-spacing:.13em; margin:0 0 .85rem }
+#main-articles .article-detail-kicker { color:var(--accent); margin:0 0 .85rem }
 #main-articles .article-detail-header h1 {
   font:700 clamp(2.45rem,5vw,4.35rem)/1.09 Georgia,serif;
   letter-spacing:-.042em; margin:0; text-wrap:balance; overflow-wrap:anywhere;
@@ -3207,4 +3207,20 @@ body.business-page:not(.dark-theme):not(.high-contrast) {
   #main-articles .article-share-button { width:auto; min-width:0; margin:0; padding:.65rem .9rem }
   #main-articles .article-detail-visual { order:1 }
   #main-articles .article-detail-body { order:2; width:100%; font-size:1.09rem }
+}
+
+.article-actions { display:flex; gap:5px; flex-wrap:wrap }
+.article-actions :is(a,button) {
+  display:grid; place-items:center; width:34px; height:34px; border-radius:50%;
+  padding:0; border:0; background:var(--accent-soft); color:var(--accent); cursor:pointer;
+}
+.article-actions svg { width:17px; height:17px; fill:currentColor }
+.article-actions button svg { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round }
+.article-actions :is(a,button):hover { background:var(--accent); color:white }
+.article-actions :is(a,button):focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.article-sharing [role=status] { position:absolute; font:500 .85rem/1.5 system-ui,sans-serif; color:var(--text) }
+@media(max-width:740px) {
+  .article-sharing { flex-basis:100% }
+  .article-actions { gap:8px }
+  .article-actions :is(a,button) { width:44px; height:44px }
 }

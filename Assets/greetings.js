@@ -6,27 +6,93 @@
     halloween: 'Happy Halloween!',
     christmas: 'Merry Christmas!'
   };
-  const settings = window.AHContent?.site?.greetings;
-  const season = Object.keys(titles).find(key => settings?.[key] === true);
-  const sessionKey = 'ah-home-greeting';
-  try {
-    if (!season) sessionStorage.removeItem(sessionKey);
-    else if (sessionStorage.getItem(sessionKey) === season) return;
-  } catch { /* A private browser may block storage. */ }
-  if (!season) return;
-
-  const banner = document.createElement('aside');
-  banner.className = 'seasonal-greeting';
-  banner.dataset.season = season;
-  const title = document.createElement('strong');
-  title.textContent = titles[season];
-  banner.append(title);
-  document.currentScript.before(banner);
-  try { sessionStorage.setItem(sessionKey, season); } catch {}
+  const anchor = document.currentScript;
+  const site = window.AHContent?.site || {};
+  const presets = {
+    launch: ['New project', 'reveal', '#123b70', '#ffffff'],
+    update: ['Website update', 'gradient', '#1649aa', '#ffffff'],
+    article: ['New article', 'book', '#162f59', '#ffffff'],
+    achievement: ['Professional achievement', 'stars', '#192843', '#ffe3a0'],
+    availability: ['Open to new opportunities', 'fade', '#105953', '#ffffff'],
+    business: ['AH Consultancy', 'gold', '#25221c', '#ffe0a0'],
+    maintenance: ['Planned maintenance', 'none', '#fff1cf', '#523810'],
+    notice: ['Important notice', 'none', '#84263a', '#ffffff'],
+    remembrance: ['We will remember them', 'poppies', '#1b2029', '#fffaf4'],
+    custom: ['', 'none', '#1d4ed8', '#ffffff']
+  };
+  const text = value => typeof value === 'string' ? value.trim() : '';
+  const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let still = motion.matches || !banner.animate;
-  try { still ||= document.cookie.split('; ').includes('ah-motion=reduce'); } catch {}
-  try { still ||= localStorage.getItem('ah-motion') === 'reduce'; } catch {}
+  let current, active;
+  function reduced(){
+    if(motion.matches || document.body.classList.contains('reduce-motion')) return true;
+    try { if(document.cookie.split('; ').includes('ah-motion=reduce')) return true; } catch {}
+    try { return localStorage.getItem('ah-motion')==='reduce'; } catch { return false; }
+  }
+  function render(force=false){
+    const day=today.format(new Date());
+    const item=(Array.isArray(site.announcements)?site.announcements:[]).find(a=>
+      a?.enabled===true && Object.hasOwn(presets,a.kind) &&
+      (a.kind!=='custom'||text(a.heading)||text(a.message)) &&
+      (!a.start || a.start<=day) && (!a.end || day<=a.end));
+    const season=Object.keys(titles).find(key=>site.greetings?.[key]===true);
+    if(!force && active===(item||season)) return;
+    active=item||season;
+    current?.remove();
+    if(!active) return;
+    const banner=document.createElement('aside');
+    current=banner;
+    anchor.before(banner);
+    const still=reduced() || !banner.animate;
+    if(item){
+      const [heading,animation,bg,fg]=presets[item.kind];
+      const effect=item.effect && item.effect!=='auto' ? item.effect : animation;
+      banner.className='home-notice';
+      banner.dataset.effect=effect;
+      banner.dataset.kind=item.kind;
+      banner.classList.toggle('still',still);
+      const colour=(value,fallback)=>/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)?value:fallback;
+      banner.style.setProperty('--notice-bg',colour(item.background,bg));
+      banner.style.setProperty('--notice-fg',colour(item.foreground,fg));
+      const row=document.createElement('div');
+      row.className='notice-row';
+      const copy=document.createElement('div');
+      copy.className='notice-copy';
+      for(const [tag,value] of [['strong',text(item.heading)||heading],['p',text(item.message)]]){
+        if(!value) continue;
+        const node=document.createElement(tag);
+        node.textContent=value;
+        copy.append(node);
+      }
+      row.append(copy);
+      if(text(item.url)&&text(item.button)){
+        try{
+          const path=text(item.url);
+          const link=new URL(path,document.baseURI);
+          const local=location.protocol==='file:' && !/^[a-z]+:|^[\\/]{2}/i.test(path);
+          if(['http:','https:'].includes(link.protocol) || (local && link.protocol==='file:')){
+            const a=document.createElement('a');
+            a.href=link.href;
+            a.textContent=text(item.button);
+            row.append(a);
+          }
+        }catch{}
+      }
+      const art=document.createElement('span');
+      art.className='notice-art';
+      art.setAttribute('aria-hidden','true');
+      // Only fixed artwork enters the markup. Editor text uses textContent.
+      if(effect==='book') art.innerHTML='<i></i><i></i><i></i>';
+      if(effect==='stars'||effect==='poppies') art.innerHTML='<i></i><i></i><i></i>';
+      if(art.childElementCount) row.prepend(art);
+      banner.append(row);
+      return;
+    }
+    banner.className='seasonal-greeting';
+    banner.dataset.season=season;
+    const title=document.createElement('strong');
+    title.textContent=titles[season];
+    banner.append(title);
   const repeat = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join('');
   const star = '<path fill="#ffda86" d="M0 -7 1.8 -2 7 -2 3 1 4 6 0 3 -4 6 -3 1 -7 -2 -1.8 -2Z"/>';
   const sparkle = '<path fill="currentColor" d="M0 -5Q.4 -.5 4 0Q.4 .5 0 5Q-.4 .5 -4 0Q-.4 -.5 0 -5Z"/>';
@@ -67,7 +133,7 @@
   const svg = `<svg aria-hidden="true" viewBox="0 0 180 100">${draw()}${season==='new_year'||season==='christmas'?repeat(8,i=>`<g transform="translate(${12+i*22} ${9+(i*37)%79})"><g class="spark">${sparkle}</g></g>`):''}</svg>`;
   banner.insertAdjacentHTML('afterbegin',svg);
   banner.insertAdjacentHTML('beforeend',svg);
-  window.addEventListener('pageshow',e=>{if(e.persisted)banner.remove()});
+
   if (still) return;
   const play = (name, frames, duration, gap=170) => {
     banner.querySelectorAll('.'+name).forEach((el,i)=>el.animate(frames,{
@@ -89,10 +155,19 @@
   play('spider',[-100,6,-23,3,-9,0].map(y=>({transform:`translateY(${y}px)`})),3250,390);
   play('tree',[{transform:'scale(.1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],1100);
   play('gift',[-148,0,-18,0,-6,0].map(y=>({transform:`translateY(${y}px)`})),1450,340);
-  const stop = () => banner.getAnimations({subtree:true}).forEach(a=>a.cancel());
-  motion.addEventListener('change',stop,{once:true});
+  }
+  function stop(){
+    current?.classList.add('still');
+    current?.getAnimations?.({subtree:true}).forEach(a=>a.cancel());
+  }
+  motion.addEventListener?.('change',e=>{if(e.matches) stop()});
   document.addEventListener('change',e=>{
     if(e.target.id==='motion-toggle' && e.target.checked) stop();
   });
+  window.addEventListener('pageshow',e=>{if(e.persisted) render(true)});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) render()});
+  render();
+  if(site.announcements?.some(a=>a.enabled && (a.start||a.end))){
+    setInterval(()=>render(),60000);
+  }
 })();
-

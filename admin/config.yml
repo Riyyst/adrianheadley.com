@@ -31,15 +31,16 @@ collections:
       - { label: Title, name: title, widget: string }
       - { label: Subtitle, name: subtitle, widget: string, required: false }
       - { label: Category, name: category, widget: string, default: General Articles, hint: "Articles with the same category are grouped together. Category order is set under Pages > Article categories." }
-      - { label: Cover image, name: cover_image, widget: image, required: false, choose_url: true }
-      - { label: Article image, name: article_image, widget: image, required: false, choose_url: true, hint: "Optional image shown beside the article text on the dedicated article page." }
+      - { label: Cover image, name: cover_image, widget: image, required: false, choose_url: true, hint: "Used for social previews. Book covers always show text only. If blank, the article image is used. If both are blank, previews use the AH favicon." }
+      - { label: Article image, name: article_image, widget: image, required: false, choose_url: true, hint: "Main image above the article text. Defaults to the cover if left blank. Also used for sharing if no cover is set." }
       - { label: Publication date, name: date, widget: string, required: false }
       - { label: Position in category, name: position, widget: number, value_type: int, default: 1, hint: "1 = first within its category. Lower numbers appear first." }
       - { label: Published, name: published, widget: boolean, default: false }
       - { label: Featured article, name: featured, widget: boolean, default: false }
       - { label: Teaser, name: teaser, widget: text, required: false }
+      - { label: Sharing blurb, name: share_blurb, widget: text, required: false, hint: "Short description for social previews. The headline already includes the title and subtitle. If blank, the teaser or SEO description is used." }
       - { label: SEO description, name: seo_description, widget: text, required: false }
-      - { label: Article, name: body, widget: richtext, modes: [rich_text, raw], buttons: [bold, italic, strikethrough, link, heading-two, heading-three, heading-four, quote, bulleted-list, numbered-list], editor_components: [image, code-block] }
+      - { label: Article, name: body, hint: "Insert images between paragraphs using the image control, or use Markdown in raw mode. Add a short description for screen readers.", widget: richtext, modes: [rich_text, raw], buttons: [bold, italic, strikethrough, link, heading-two, heading-three, heading-four, quote, bulleted-list, numbered-list], editor_components: [image, code-block] }
 
   - name: projects
     create: true
@@ -347,11 +348,57 @@ collections:
         name: site
         file: content/pages/site.yml
         fields:
+          - label: Homepage announcements
+            name: announcements
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.kind}} · {{fields.heading}}"
+            hint: "Add a banner, enable it and publish. The first enabled announcement within its dates takes priority over seasonal greetings. Drag to reorder. Every homepage visit shows one banner."
+            fields:
+              - {label: Enabled, name: enabled, widget: boolean, default: false, required: false}
+              - label: Banner type
+                name: kind
+                widget: select
+                default: custom
+                options:
+                  - {label: Project launch, value: launch}
+                  - {label: Website update, value: update}
+                  - {label: New article, value: article}
+                  - {label: Professional achievement, value: achievement}
+                  - {label: Availability, value: availability}
+                  - {label: Business announcement, value: business}
+                  - {label: Maintenance, value: maintenance}
+                  - {label: Important notice, value: notice}
+                  - {label: Remembrance Sunday, value: remembrance}
+                  - {label: Custom announcement, value: custom}
+              - {label: Heading, name: heading, widget: string, required: false, hint: "Leave blank for the preset heading. A custom banner needs a heading or message."}
+              - {label: Supporting text, name: message, widget: text, required: false}
+              - {label: Button text, name: button, widget: string, required: false}
+              - {label: Destination, name: url, widget: string, required: false, hint: "Enter a website URL or a site path such as Pages/articles.html. Add button text to show the link."}
+              - {label: Background colour, name: background, widget: color, required: false, hint: "Optional. Leave blank for the preset colour."}
+              - {label: Text colour, name: foreground, widget: color, required: false}
+              - label: Animation
+                name: effect
+                widget: select
+                default: auto
+                options:
+                  - {label: Use preset, value: auto}
+                  - {label: No animation, value: none}
+                  - {label: Reveal, value: reveal}
+                  - {label: Moving gradient, value: gradient}
+                  - {label: Opening book, value: book}
+                  - {label: Gold sparkles, value: stars}
+                  - {label: Gentle fade, value: fade}
+                  - {label: Gold accent, value: gold}
+                  - {label: Poppies, value: poppies}
+              - {label: Start date, name: start, widget: datetime, required: false, default: "", date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", hint: "Optional. Starts at midnight UK time."}
+              - {label: End date, name: end, widget: datetime, required: false, default: "", date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", hint: "Optional. Includes the entire last day in UK time."}
           - label: Seasonal greetings
             name: greetings
             widget: object
             required: false
-            hint: "Choose one greeting for the first homepage visit per tab. Publish to apply changes. If several are on, the first enabled greeting below takes priority. Turn all four off for no banner."
+            hint: "Choose one greeting for every homepage visit when no announcement is active. Publish to apply changes. If several are on, the first enabled greeting below takes priority. Turn all four off for no banner."
             fields:
               - { label: "New Year's", name: new_year, widget: boolean, required: false, default: false }
               - { label: Easter, name: easter, widget: boolean, required: false, default: false }

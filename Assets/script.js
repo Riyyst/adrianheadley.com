@@ -1081,35 +1081,28 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 /* Managed article sharing */
-(function initManagedArticleSharing(){
-  if(window.__ahManagedShareBound) return;
-  window.__ahManagedShareBound=true;
-  document.addEventListener('click', async (event)=>{
-    const button=event.target.closest?.('.article-share-button');
-    if(!button) return;
-    const url=button.dataset.shareUrl || window.location.href;
-    const title=button.dataset.shareTitle || document.title;
-    const label=button.querySelector('span');
-    const original=label ? label.textContent : 'Share';
-    let success=false;
-    try{
-      if(navigator.share){
-        await navigator.share({title,url,text:title});
-        success=true;
-      }else if(navigator.clipboard?.writeText){
-        await navigator.clipboard.writeText(url);
-        success=true;
-      }else{
-        success=copyTextFallback(url);
+(() => {
+  const button=document.querySelector('[data-copy-article]');
+  if(!button) return;
+  const status=button.closest('.article-sharing').querySelector('[role="status"]');
+  let timeout;
+  button.addEventListener('click',async ()=>{
+    const url=button.dataset.copyArticle;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const copied=copyTextFallback(url);
+      button.focus({preventScroll:true});
+      if(!copied) {
+        window.prompt('Copy article link',url);
+        return;
       }
-    }catch(e){
-      success=false;
     }
-    if(label) label.textContent=success ? (navigator.share ? 'Shared' : 'Link copied') : 'Share';
-    window.setTimeout(()=>{if(label && label.isConnected) label.textContent=original;},1800);
+    clearTimeout(timeout);
+    status.textContent='Link copied';
+    timeout=setTimeout(()=>{status.textContent='';},2200);
   });
 })();
-
 
 // Track the readable article, excluding the footer and any decorative image.
 (() => {
